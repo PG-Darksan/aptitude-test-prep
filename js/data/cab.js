@@ -93,7 +93,7 @@ export const cabQuestions = [
     calculator: 'forbidden',
     title: '3桁の加減算（暗算）',
     question:
-      '電卓を使わずに次の計算結果を求めよ。<br><br><strong class="math-expr">478 ＋ 365 − 189 ＝ ？</strong>',
+      '<strong class="math-expr">478 ＋ 365 − 189 ＝ ？</strong>',
     options: ['644', '654', '656', '664', '674'],
     answer: 1,
     explanation: {
@@ -116,7 +116,7 @@ export const cabQuestions = [
     calculator: 'forbidden',
     title: '×25の工夫掛け算',
     question:
-      '電卓を使わずに次の計算結果を求めよ。<br><br><strong class="math-expr">38 × 25 ＝ ？</strong>',
+      '<strong class="math-expr">38 × 25 ＝ ？</strong>',
     options: ['850', '900', '925', '950', '975'],
     answer: 3,
     explanation: {
@@ -138,7 +138,7 @@ export const cabQuestions = [
     calculator: 'forbidden',
     title: '4桁÷2桁の暗算割り算',
     question:
-      '電卓を使わずに次の計算結果を求めよ。<br><br><strong class="math-expr">1,456 ÷ 28 ＝ ？</strong>',
+      '<strong class="math-expr">1,456 ÷ 28 ＝ ？</strong>',
     options: ['48', '51', '52', '54', '56'],
     answer: 2,
     explanation: {

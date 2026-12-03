@@ -1,6 +1,6 @@
 /**
  * components/question-view.js
- * 1問分の問題表示・選択肢・図表/長文スプリット表示・メモ欄・即時解説レンダラー
+ * 問題表示・選択肢・図表/長文スプリット表示・メモ欄・解説レンダラー（簡潔UI）
  */
 
 import { TEST_META } from '../data/index.js';
@@ -8,8 +8,8 @@ import { TEST_META } from '../data/index.js';
 const DIFF_LABELS = { 1: '基礎', 2: '標準', 3: '発展' };
 const CALC_BADGES = {
   allowed: { text: '電卓可', cls: 'badge-calc-ok' },
-  optional: { text: '電卓任意', cls: 'badge-calc-opt' },
-  forbidden: { text: '電卓不可', cls: 'badge-calc-no' },
+  optional: null,
+  forbidden: { text: '暗算', cls: 'badge-calc-no' },
   none: null,
 };
 
@@ -28,9 +28,14 @@ export function renderDataTableHtml(table) {
     })
     .join('');
 
+  const cleanCaption = table.caption
+    .replace(/（架空）/g, '')
+    .replace(/（独自設定データ）/g, '')
+    .trim();
+
   return `<div class="data-table-card">
     <div class="data-table-header">
-      <span class="data-table-caption">${table.caption}</span>
+      <span class="data-table-caption">${cleanCaption}</span>
       ${table.unit ? `<span class="data-table-unit">${table.unit}</span>` : ''}
     </div>
     <div class="table-scroll">
@@ -45,20 +50,17 @@ export function renderDataTableHtml(table) {
 export function renderPassageHtml(passage) {
   if (!passage) return '';
   const paras = passage.body.map((p) => `<p>${p}</p>`).join('');
+  const cleanTitle = passage.title
+    .replace(/^オリジナル(評論文|解説文)：/, '')
+    .replace(/^Original (Notice|Passage):\s*/, '');
   return `<article class="passage-card">
     <div class="passage-header">
-      <h3 class="passage-title">${passage.title}</h3>
-      ${passage.sourceNote ? `<span class="passage-origin">${passage.sourceNote}</span>` : ''}
+      <h3 class="passage-title">${cleanTitle}</h3>
     </div>
     <div class="passage-body">${paras}</div>
   </article>`;
 }
 
-/**
- * Renders the question workspace into `container`.
- * @param {HTMLElement} container
- * @param {object} opts
- */
 export function renderQuestionWorkspace(
   container,
   {
@@ -139,7 +141,7 @@ export function renderQuestionWorkspace(
           </div>
           ${
             !isMock
-              ? `<span class="exp-time-compare">解答時間：<strong>${elapsedSec}秒</strong>（目安 ${question.targetSec}秒）</span>`
+              ? `<span class="exp-time-compare">${elapsedSec}秒 <span class="muted">/ 目安${question.targetSec}秒</span></span>`
               : ''
           }
         </div>
@@ -149,7 +151,7 @@ export function renderQuestionWorkspace(
         ${
           question.explanation.tip
             ? `<div class="exp-tip">
-                <span class="exp-tip-label">攻略・時短のコツ</span>
+                <span class="exp-tip-label">コツ</span>
                 <p>${question.explanation.tip}</p>
               </div>`
             : ''
@@ -170,36 +172,27 @@ export function renderQuestionWorkspace(
       <div class="q-meta-bar">
         <div class="q-meta-left">
           <span class="test-pill pill-${testInfo.color}">${testInfo.name}</span>
-          <span class="meta-chip">${question.section}</span>
           <span class="meta-chip">${question.category}</span>
           <span class="meta-chip diff-chip diff-${question.difficulty}">${DIFF_LABELS[question.difficulty] || '標準'}</span>
           ${calcBadge ? `<span class="meta-chip ${calcBadge.cls}">${calcBadge.text}</span>` : ''}
         </div>
         <div class="q-meta-right">
-          <span class="q-counter">第 <strong>${index + 1}</strong> 問 / ${total}</span>
+          <span class="q-counter"><strong>${index + 1}</strong>/${total}</span>
           ${
             !isMock
-              ? `<span class="q-timer-badge" id="practice-timer-display" title="経過時間 / 目安時間">⏱ ${elapsedSec}秒 <span class="muted">/ 目安${question.targetSec}秒</span></span>`
+              ? `<span class="q-timer-badge" id="practice-timer-display">${elapsedSec}秒</span>`
               : ''
           }
-        </div>
-      </div>
-
-      <div class="q-toolbar">
-        <h2 class="q-title">${question.title}</h2>
-        <div class="q-tool-actions">
           ${
             question.calculator === 'allowed' || question.calculator === 'optional'
-              ? `<button type="button" class="tool-btn" data-action="calc" title="簡易電卓を開く (C)">🧮 電卓</button>`
-              : question.calculator === 'forbidden'
-              ? `<span class="calc-forbid-note" title="この問題形式は電卓なしでの演習が推奨されています">暗算推奨</span>`
+              ? `<button type="button" class="tool-btn" data-action="calc" title="電卓 (C)">電卓</button>`
               : ''
           }
-          <button type="button" class="tool-btn ${showScratchpad ? 'active' : ''}" data-action="scratch" title="計算・推理用メモを開閉">📝 メモ</button>
+          <button type="button" class="tool-btn ${showScratchpad ? 'active' : ''}" data-action="scratch" title="メモ">メモ</button>
           ${
             isMock
-              ? `<button type="button" class="tool-btn ${isFlagged ? 'active-flag' : ''}" data-action="flag">🚩 ${isFlagged ? '見直し中' : '見直し'}</button>`
-              : `<button type="button" class="tool-btn ${isBookmarked ? 'active-bm' : ''}" data-action="bookmark" title="ブックマーク (B)">${isBookmarked ? '★ 保存済' : '☆ 保存'}</button>`
+              ? `<button type="button" class="tool-btn ${isFlagged ? 'active-flag' : ''}" data-action="flag">${isFlagged ? '🚩' : '⚐'}</button>`
+              : `<button type="button" class="tool-btn ${isBookmarked ? 'active-bm' : ''}" data-action="bookmark" title="保存 (B)">${isBookmarked ? '★' : '☆'}</button>`
           }
         </div>
       </div>
@@ -214,15 +207,14 @@ export function renderQuestionWorkspace(
           </div>
 
           <div class="scratchpad-wrap ${showScratchpad ? '' : 'hidden'}">
-            <label class="scratchpad-label" for="q-scratchpad">計算・条件整理メモ（自動消去）</label>
-            <textarea id="q-scratchpad" class="scratchpad-area" rows="3" placeholder="例：R > S > T > P > Q、原価100→定価140...">${scratchText}</textarea>
+            <textarea id="q-scratchpad" class="scratchpad-area" rows="3" placeholder="メモ...">${scratchText}</textarea>
           </div>
 
           <div class="q-action-bar">
             <div class="q-nav-left">
               ${
                 onPrev
-                  ? `<button type="button" class="btn btn-ghost" data-action="prev" ${index === 0 ? 'disabled' : ''}>← 前の問題</button>`
+                  ? `<button type="button" class="btn btn-ghost" data-action="prev" ${index === 0 ? 'disabled' : ''}>← 前へ</button>`
                   : ''
               }
             </div>
@@ -231,13 +223,13 @@ export function renderQuestionWorkspace(
                 !isMock && !revealed
                   ? `<button type="button" class="btn btn-primary" data-action="submit" ${
                       selectedOption === null ? 'disabled' : ''
-                    }>解答を確認する</button>`
+                    }>解答する</button>`
                   : ''
               }
               ${
                 (revealed || isMock) && onNext
                   ? `<button type="button" class="btn btn-primary" data-action="next">${
-                      index + 1 >= total ? (isMock ? '採点画面へ →' : '結果を見る →') : '次の問題へ →'
+                      index + 1 >= total ? (isMock ? '採点へ →' : '完了 →') : '次へ →'
                     }</button>`
                   : ''
               }

@@ -341,20 +341,15 @@ export function renderCommandBoardHtml(inputSvg, commandsLegend, sequenceCodes) 
 
   return `<div class="cab-command-board">
     <div class="cmd-legend-box">
-      <div class="cmd-section-title">命令表（左から順に実行）</div>
+      <div class="cmd-section-title">命令表</div>
       <div class="cmd-legend-grid">${legendItems}</div>
     </div>
     <div class="cmd-exec-row">
-      <div class="cmd-io-box">
-        <div class="cmd-io-label">元の図形</div>
-        ${inputSvg}
-      </div>
+      <div class="cmd-io-box">${inputSvg}</div>
       <div class="cmd-pipeline">
-        <div class="cmd-io-label">実行する命令</div>
         <div class="cmd-flow">${flowChips}</div>
       </div>
       <div class="cmd-io-box">
-        <div class="cmd-io-label">結果</div>
         <div class="seq-question-box seq-question-wide">?</div>
       </div>
     </div>
@@ -379,7 +374,7 @@ export function renderCipherBoardHtml(examples, targetInputSvg, targetCodes) {
 
   const targetRow = targetInputSvg
     ? `<div class="cipher-row cipher-row-target">
-      <span class="cipher-tag cipher-tag-q">問題</span>
+      <span class="cipher-tag cipher-tag-q">問</span>
       <div class="cipher-fig">${targetInputSvg}</div>
       <div class="cipher-code-arrow">
         <div class="cipher-codes">${targetCodes.map((c) => `<span class="cipher-sym cipher-sym-q">${c}</span>`).join('')}</div>
@@ -390,7 +385,6 @@ export function renderCipherBoardHtml(examples, targetInputSvg, targetCodes) {
     : '';
 
   return `<div class="cab-cipher-board">
-    <div class="cmd-section-title">暗号変換の例（左の図形に記号のルールを順に適用すると右になる）</div>
     <div class="cipher-examples">${rows}</div>
     ${targetRow}
   </div>`;

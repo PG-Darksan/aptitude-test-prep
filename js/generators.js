@@ -315,8 +315,8 @@ function genTamatebakoReverse(difficulty = 2) {
     difficulty,
     targetSec: difficulty === 1 ? 15 : difficulty === 2 ? 20 : 25,
     calculator: 'allowed',
-    title: '無限ドリル：四則逆算',
-    question: `次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">${expr}</strong>`,
+    title: '四則逆算',
+    question: `<strong class="math-expr">${expr}</strong>`,
     options,
     answer,
     explanation: {
@@ -434,8 +434,8 @@ function genCabMental(difficulty = 2) {
     difficulty,
     targetSec: 15,
     calculator: 'forbidden',
-    title: '無限ドリル：CAB式暗算',
-    question: `電卓を使わずに計算せよ。<br><br><strong class="math-expr">${expr}</strong>`,
+    title: '高速暗算',
+    question: `<strong class="math-expr">${expr}</strong>`,
     options,
     answer,
     explanation: {
@@ -555,7 +555,7 @@ function genCabCommand(difficulty = 2) {
         legend,
         seq.map((s) => s.code)
       ),
-      question: '命令表に従い、元の図形に命令を左から順に実行した最終結果を選べ。',
+      question: '命令実行後の図形を選べ。',
       options: allStates.map((st, idx) => ({
         label: String.fromCharCode(65 + idx),
         svg: renderGrid2x2(st),
@@ -632,7 +632,7 @@ function genCabCommand(difficulty = 2) {
         legend,
         seq.map((s) => s.code)
       ),
-      question: '命令表に従い、元の図形に命令を左から順に実行した最終結果を選べ。',
+      question: '命令実行後の図形を選べ。',
       options: allStates.map((st, idx) => ({
         label: String.fromCharCode(65 + idx),
         svg: renderRow3(st),
@@ -728,7 +728,7 @@ function genCabPattern(difficulty = 2) {
     calculator: 'none',
     title: '無限ドリル：CAB法則性',
     visualSvg: renderSequenceHtml(frames4.map((f) => renderDialFigure(f))),
-    question: '左から一定の法則で並ぶ4つの図形に続く、<strong>5番目（？）</strong>の図形を選べ。',
+    question: '5番目（？）の図形を選べ。',
     options: all.map((f, idx) => ({
       label: String.fromCharCode(65 + idx),
       svg: renderDialFigure(f),
@@ -836,7 +836,7 @@ function genCabCipher(difficulty = 2) {
       renderRow3(targetIn, 110, 48),
       targetSeq.map((m) => m.sym)
     ),
-    question: `変換例から各記号の意味を解読し、問題の図形に「${targetSeq.map((m) => m.sym).join(' ')}」を左から順に適用した結果を選べ。`,
+    question: `記号を解読し、「${targetSeq.map((m) => m.sym).join(' ')}」適用後の図形を選べ。`,
     options: allStates.map((st, idx) => ({
       label: String.fromCharCode(65 + idx),
       svg: renderRow3(st),

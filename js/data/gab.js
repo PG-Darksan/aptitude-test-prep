@@ -6,11 +6,7 @@
 
 import { renderBarChart, renderLineChart } from '../svg-helpers.js';
 
-const GAB_ABC = [
-  'A：本文から論理的に正しいと言える',
-  'B：本文から論理的に誤りと言える',
-  'C：本文の情報だけでは判断できない',
-];
+const GAB_ABC = ['正しい', '誤り', '判断できない'];
 
 const passageBattery = {
   title: 'オリジナル解説文：定置用蓄電池と電力需給調整',
@@ -87,7 +83,7 @@ export const gabQuestions = [
     title: '定置用蓄電池と電力需給調整 ①',
     passage: passageBattery,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】大型の定置用蓄電池は、現在のコスト水準であれば、数日間に及ぶ悪天候時の電力不足も単独で経済的に補うことができる。</strong>',
+      '本文から判断せよ：<br><strong>大型の定置用蓄電池は、現在のコスト水準であれば、数日間に及ぶ悪天候時の電力不足も単独で経済的に補うことができる。</strong>',
     options: GAB_ABC,
     answer: 1,
     explanation: {
@@ -110,7 +106,7 @@ export const gabQuestions = [
     title: '定置用蓄電池と電力需給調整 ②',
     passage: passageBattery,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】大型の定置用蓄電池が評価されている理由の一つは、充放電を極めて短い時間で切り替えられる応答の速さにある。</strong>',
+      '本文から判断せよ：<br><strong>大型の定置用蓄電池が評価されている理由の一つは、充放電を極めて短い時間で切り替えられる応答の速さにある。</strong>',
     options: GAB_ABC,
     answer: 0,
     explanation: {
@@ -133,7 +129,7 @@ export const gabQuestions = [
     title: '定置用蓄電池と電力需給調整 ③',
     passage: passageBattery,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】今後10年以内に定置用蓄電池の製造コストは現在の半分以下まで低下する見込みである。</strong>',
+      '本文から判断せよ：<br><strong>今後10年以内に定置用蓄電池の製造コストは現在の半分以下まで低下する見込みである。</strong>',
     options: GAB_ABC,
     answer: 2,
     explanation: {
@@ -156,7 +152,7 @@ export const gabQuestions = [
     title: '観光地のダイナミックプライシング ①',
     passage: passageTourism,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】変動価格制の試験導入では、日程調整の自由度が高い旅行者の一部が混雑期から平日へ分散する動きが見られた。</strong>',
+      '本文から判断せよ：<br><strong>変動価格制の試験導入では、日程調整の自由度が高い旅行者の一部が混雑期から平日へ分散する動きが見られた。</strong>',
     options: GAB_ABC,
     answer: 0,
     explanation: {
@@ -178,7 +174,7 @@ export const gabQuestions = [
     title: '観光地のダイナミックプライシング ②',
     passage: passageTourism,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】変動価格制を導入した自治体では、すべてにおいて住民からの不満が解消され、交通渋滞が完全に消失した。</strong>',
+      '本文から判断せよ：<br><strong>変動価格制を導入した自治体では、すべてにおいて住民からの不満が解消され、交通渋滞が完全に消失した。</strong>',
     options: GAB_ABC,
     answer: 2,
     explanation: {
@@ -201,7 +197,7 @@ export const gabQuestions = [
     title: '観光地のダイナミックプライシング ③',
     passage: passageTourism,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】学校の休暇や企業の連休に合わせて旅行する世帯からも、繁忙期の値上げは好意的に受け入れられており批判は出ていない。</strong>',
+      '本文から判断せよ：<br><strong>学校の休暇や企業の連休に合わせて旅行する世帯からも、繁忙期の値上げは好意的に受け入れられており批判は出ていない。</strong>',
     options: GAB_ABC,
     answer: 1,
     explanation: {
@@ -224,7 +220,7 @@ export const gabQuestions = [
     title: 'マテリアルズ・インフォマティクス ①',
     passage: passageMaterials,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】マテリアルズ・インフォマティクスの導入成果を左右する要因として、失敗実験を含むデータ蓄積・整備体制の有無が挙げられている。</strong>',
+      '本文から判断せよ：<br><strong>マテリアルズ・インフォマティクスの導入成果を左右する要因として、失敗実験を含むデータ蓄積・整備体制の有無が挙げられている。</strong>',
     options: GAB_ABC,
     answer: 0,
     explanation: {
@@ -246,7 +242,7 @@ export const gabQuestions = [
     title: 'マテリアルズ・インフォマティクス ②',
     passage: passageMaterials,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】従来の材料開発では、新しい候補物質を合成して特性を評価する作業は通常1日以内に完了していた。</strong>',
+      '本文から判断せよ：<br><strong>従来の材料開発では、新しい候補物質を合成して特性を評価する作業は通常1日以内に完了していた。</strong>',
     options: GAB_ABC,
     answer: 1,
     explanation: {
@@ -269,7 +265,7 @@ export const gabQuestions = [
     title: 'マテリアルズ・インフォマティクス ③',
     passage: passageMaterials,
     question:
-      '次の記述について、本文から論理的に判断して最も適切なものを選べ。<br><br><strong>【設問文】国内の化学メーカーの8割以上が、すでにマテリアルズ・インフォマティクス専任の部門を設置している。</strong>',
+      '本文から判断せよ：<br><strong>国内の化学メーカーの8割以上が、すでにマテリアルズ・インフォマティクス専任の部門を設置している。</strong>',
     options: GAB_ABC,
     answer: 2,
     explanation: {

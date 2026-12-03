@@ -1,9 +1,9 @@
 /**
  * components/mock-exam.js
- * 制限時間付き 模擬テストエンジン・問題ナビゲーター・結果分析＆全問解説レビュー
+ * 制限時間付き 模擬テストエンジン（簡潔UI）
  */
 
-import { ALL_QUESTIONS, TEST_META, TEST_ORDER, getQuestionsByTest } from '../data/index.js';
+import { TEST_META, TEST_ORDER, getQuestionsByTest } from '../data/index.js';
 import { renderQuestionWorkspace, renderDataTableHtml, renderPassageHtml } from './question-view.js';
 import { recordMockResult, recordQuestionAttempt } from '../storage.js';
 
@@ -42,19 +42,19 @@ export function createMockExamController({ container, appState, onToggleCalc, on
     let count = 12;
 
     if (testId === 'mixed') {
-      label = '全6試験 総合ミックス模擬（12問・12分）';
+      label = '総合ミックス（12問・12分）';
       durationSec = 12 * 60;
       count = 12;
-      // Pick 2 from each test evenly
       TEST_ORDER.forEach((tid) => {
         pool.push(...shuffleCopy(getQuestionsByTest(tid)).slice(0, 2));
       });
       pool = shuffleCopy(pool);
     } else {
       const meta = TEST_META[testId];
-      label = meta.mockConfig.label;
-      durationSec = meta.mockConfig.durationSec;
+      const mins = Math.round(meta.mockConfig.durationSec / 60);
       count = Math.min(meta.mockConfig.count, getQuestionsByTest(testId).length);
+      label = `${meta.name}模擬（${count}問・${mins}分）`;
+      durationSec = meta.mockConfig.durationSec;
       pool = shuffleCopy(getQuestionsByTest(testId)).slice(0, count);
     }
 
@@ -64,7 +64,6 @@ export function createMockExamController({ container, appState, onToggleCalc, on
       questions: pool,
       durationSec,
       remainingSec: durationSec,
-      startedAt: Date.now(),
       currentIndex: 0,
       userAnswers: new Array(pool.length).fill(null),
       flagged: new Set(),
@@ -134,40 +133,31 @@ export function createMockExamController({ container, appState, onToggleCalc, on
       return `<article class="mock-setup-card">
         <div class="mock-setup-top">
           <span class="test-pill pill-${m.color}">${m.name}</span>
-          <span class="mock-duration-tag">⏱ ${mins}分 / ${count}問</span>
+          <span class="mock-duration-tag">${count}問 / ${mins}分</span>
         </div>
-        <h3>${m.mockConfig.label}</h3>
-        <p class="mock-setup-desc">${m.tagline}</p>
-        <p class="mock-calc-note">${m.calculatorNote}</p>
-        <button type="button" class="btn btn-primary btn-full" data-start-mock="${tid}">この模擬テストを開始</button>
+        <button type="button" class="btn btn-primary btn-sm btn-full" data-start-mock="${tid}">開始</button>
       </article>`;
     }).join('');
 
     const recentHtml =
       appState.mockHistory.length > 0
         ? `<section class="recent-mock-section">
-            <h3 class="section-subtitle">最近の模擬テスト結果</h3>
+            <h2 class="section-subtitle">履歴</h2>
             <div class="table-scroll">
               <table class="apt-table">
                 <thead>
-                  <tr>
-                    <th>実施日時</th>
-                    <th>テスト</th>
-                    <th>得点</th>
-                    <th>正答率</th>
-                    <th>所要時間</th>
-                  </tr>
+                  <tr><th>日時</th><th>テスト</th><th>得点</th><th>正答率</th><th>時間</th></tr>
                 </thead>
                 <tbody>
                   ${appState.mockHistory
                     .slice(0, 8)
                     .map((h) => {
                       const d = new Date(h.date);
-                      const ds = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                      const ds = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
                       return `<tr>
                         <td>${ds}</td>
                         <td>${h.label}</td>
-                        <td class="num-cell"><strong>${h.score} / ${h.total}</strong></td>
+                        <td class="num-cell"><strong>${h.score}/${h.total}</strong></td>
                         <td class="num-cell"><span class="pct-pill ${h.pct >= 70 ? 'pct-good' : h.pct >= 50 ? 'pct-mid' : 'pct-low'}">${h.pct}%</span></td>
                         <td class="num-cell">${formatClock(h.elapsedSec)}</td>
                       </tr>`;
@@ -181,19 +171,8 @@ export function createMockExamController({ container, appState, onToggleCalc, on
 
     container.innerHTML = `
       <div class="page-head">
-        <div>
-          <h1 class="page-title">模擬テスト（制限時間あり）</h1>
-          <p class="page-lead">本番のスピード感を再現したタイマー付き模擬演習です。終了後に分野別分析と全問の詳しい解説を確認できます。</p>
-        </div>
-      </div>
-
-      <div class="mock-featured-banner">
-        <div>
-          <span class="test-pill pill-spi">総合力チェック</span>
-          <h2>全6試験 総合ミックス模擬（12問・12分）</h2>
-          <p>SPI・玉手箱・TG-WEB・CAB・GAB・SCOAから各2問ずつランダム出題。幅広い企業テストへの総合対応力を診断します。</p>
-        </div>
-        <button type="button" class="btn btn-primary btn-lg" data-start-mock="mixed">総合ミックスを開始 →</button>
+        <h1 class="page-title">模擬テスト</h1>
+        <button type="button" class="btn btn-primary" data-start-mock="mixed">総合ミックス（12問・12分）→</button>
       </div>
 
       <div class="mock-setup-grid">${cardsHtml}</div>
@@ -214,7 +193,7 @@ export function createMockExamController({ container, appState, onToggleCalc, on
         const isCur = i === session.currentIndex;
         const isAns = session.userAnswers[i] !== null;
         const isFlag = session.flagged.has(i);
-        return `<button type="button" class="palette-btn ${isCur ? 'p-current' : ''} ${isAns ? 'p-answered' : ''} ${isFlag ? 'p-flagged' : ''}" data-jump="${i}" aria-label="第${i + 1}問へ移動">
+        return `<button type="button" class="palette-btn ${isCur ? 'p-current' : ''} ${isAns ? 'p-answered' : ''} ${isFlag ? 'p-flagged' : ''}" data-jump="${i}" aria-label="第${i + 1}問">
           ${i + 1}${isFlag ? '<span class="p-flag-dot"></span>' : ''}
         </button>`;
       })
@@ -224,19 +203,18 @@ export function createMockExamController({ container, appState, onToggleCalc, on
       <div class="mock-active-bar">
         <div class="mock-bar-info">
           <strong>${session.label}</strong>
-          <span class="mock-progress-text">解答済：${answeredCount} / ${session.questions.length}問</span>
+          <span class="mock-progress-text">${answeredCount}/${session.questions.length}</span>
         </div>
         <div class="mock-bar-controls">
           <div class="mock-clock-box">
-            <span class="clock-label">残り時間</span>
             <span id="mock-clock" class="mock-clock ${session.remainingSec <= 60 ? 'clock-warn' : ''}">${formatClock(session.remainingSec)}</span>
           </div>
-          <button type="button" class="btn btn-accent" id="btn-finish-mock">採点して終了</button>
+          <button type="button" class="btn btn-accent btn-sm" id="btn-finish-mock">採点</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-abort-mock">中止</button>
         </div>
       </div>
 
-      <div class="mock-palette-strip" aria-label="問題番号ナビゲーション">
+      <div class="mock-palette-strip" aria-label="問題番号">
         ${paletteHtml}
       </div>
 
@@ -290,15 +268,13 @@ export function createMockExamController({ container, appState, onToggleCalc, on
     });
 
     container.querySelector('#btn-finish-mock').addEventListener('click', confirmFinish);
-    container.querySelector('#btn-abort-mock').addEventListener('click', () => {
-      renderSetup();
-    });
+    container.querySelector('#btn-abort-mock').addEventListener('click', () => renderSetup());
   }
 
   function confirmFinish() {
     const unanswered = session.userAnswers.filter((v) => v === null).length;
     if (unanswered > 0) {
-      const ok = window.confirm(`未解答の問題が ${unanswered} 問あります。このまま採点して終了しますか？`);
+      const ok = window.confirm(`未解答が ${unanswered} 問あります。採点しますか？`);
       if (!ok) return;
     }
     finishMock(false);
@@ -309,14 +285,13 @@ export function createMockExamController({ container, appState, onToggleCalc, on
     const avgSec = Math.round(session.elapsedSec / total);
     const grade =
       pct >= 85
-        ? { rank: 'S', label: '合格圏（極めて優秀）', cls: 'rank-s' }
+        ? { rank: 'S', cls: 'rank-s' }
         : pct >= 70
-        ? { rank: 'A', label: '通過目安クリア', cls: 'rank-a' }
+        ? { rank: 'A', cls: 'rank-a' }
         : pct >= 50
-        ? { rank: 'B', label: '基礎定着中・あと一歩', cls: 'rank-b' }
-        : { rank: 'C', label: '重点復習推奨', cls: 'rank-c' };
+        ? { rank: 'B', cls: 'rank-b' }
+        : { rank: 'C', cls: 'rank-c' };
 
-    // Section breakdown
     const secMap = new Map();
     session.questions.forEach((q, idx) => {
       const key = `${TEST_META[q.test].name}・${q.section}`;
@@ -332,7 +307,7 @@ export function createMockExamController({ container, appState, onToggleCalc, on
         return `<div class="stat-bar-row">
           <div class="stat-bar-head">
             <span>${secName}</span>
-            <strong>${stat.correct} / ${stat.total}（${spct}%）</strong>
+            <strong>${stat.correct}/${stat.total}（${spct}%）</strong>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${spct}%"></div></div>
         </div>`;
@@ -343,8 +318,8 @@ export function createMockExamController({ container, appState, onToggleCalc, on
       .map((q, idx) => {
         const ua = session.userAnswers[idx];
         const ok = ua === q.answer;
-        const userLetter = ua === null ? '未解答' : `(${String.fromCharCode(65 + ua)})`;
-        const ansLetter = `(${String.fromCharCode(65 + q.answer)})`;
+        const userLetter = ua === null ? '—' : String.fromCharCode(65 + ua);
+        const ansLetter = String.fromCharCode(65 + q.answer);
         const formatOpt = (opt) =>
           typeof opt === 'object' && opt !== null && opt.svg
             ? `<span class="inline-mini-svg">${opt.svg}</span>`
@@ -353,9 +328,9 @@ export function createMockExamController({ container, appState, onToggleCalc, on
         return `<details class="review-item ${ok ? 'rev-ok' : 'rev-ng'}" ${!ok ? 'open' : ''}>
           <summary class="review-summary">
             <span class="verdict-pill ${ok ? 'pill-ok' : 'pill-ng'}">${ok ? '正解' : '不正解'}</span>
-            <span class="review-q-num">第${idx + 1}問</span>
-            <span class="review-q-title">[${TEST_META[q.test].name} / ${q.category}] ${q.title}</span>
-            <span class="review-ans-pair">あなた：${userLetter} ／ 正解：${ansLetter}</span>
+            <span class="review-q-num">Q${idx + 1}</span>
+            <span class="review-q-title">${TEST_META[q.test].name} / ${q.category}</span>
+            <span class="review-ans-pair">解答 ${userLetter} ／ 正解 ${ansLetter}</span>
           </summary>
           <div class="review-detail-body">
             ${q.passage ? renderPassageHtml(q.passage) : ''}
@@ -363,13 +338,12 @@ export function createMockExamController({ container, appState, onToggleCalc, on
             ${q.visualSvg ? `<div class="visual-box">${q.visualSvg}</div>` : ''}
             <div class="q-prompt">${q.question}</div>
             <div class="review-choice-compare">
-              <div><strong>あなたの選択：</strong>${ua === null ? '未解答' : `${userLetter} ${formatOpt(q.options[ua])}`}</div>
-              <div><strong>正解：</strong>${ansLetter} ${formatOpt(q.options[q.answer])}</div>
+              <div><strong>解答：</strong>${ua === null ? '未解答' : `(${userLetter}) ${formatOpt(q.options[ua])}`}</div>
+              <div><strong>正解：</strong>(${ansLetter}) ${formatOpt(q.options[q.answer])}</div>
             </div>
             <div class="exp-box-inline">
               <strong>${q.explanation.summary}</strong>
               <ol class="exp-steps">${q.explanation.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
-              ${q.explanation.tip ? `<div class="exp-tip"><span class="exp-tip-label">時短のコツ</span><p>${q.explanation.tip}</p></div>` : ''}
             </div>
           </div>
         </details>`;
@@ -380,30 +354,28 @@ export function createMockExamController({ container, appState, onToggleCalc, on
       <div class="result-hero">
         <div class="result-rank-badge ${grade.cls}">
           <span class="rank-letter">${grade.rank}</span>
-          <span class="rank-sub">${grade.label}</span>
         </div>
         <div class="result-metrics">
-          <div class="result-label">${session.label}${session.timedOut ? '（時間切れ終了）' : ''}</div>
-          <div class="result-score-big">${score} <span>/ ${total} 問正解（${pct}%）</span></div>
+          <div class="result-label">${session.label}${session.timedOut ? '（時間切れ）' : ''}</div>
+          <div class="result-score-big">${score} <span>/ ${total}（${pct}%）</span></div>
           <div class="result-submetrics">
-            <span>所要時間：<strong>${formatClock(session.elapsedSec)}</strong></span>
-            <span>1問平均：<strong>${avgSec}秒</strong></span>
+            <span>時間 ${formatClock(session.elapsedSec)}</span>
+            <span>平均 ${avgSec}秒/問</span>
           </div>
-          <p class="result-disclaimer">※ランク評価は本サイトの独自演習基準による学習目安です。</p>
         </div>
         <div class="result-actions">
-          <button type="button" class="btn btn-primary" id="btn-retry-mock">もう一度挑戦</button>
-          <button type="button" class="btn btn-ghost" id="btn-back-mock-list">模擬テスト一覧へ</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-retry-mock">再挑戦</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-back-mock-list">一覧へ</button>
         </div>
       </div>
 
       <section class="result-breakdown-card">
-        <h3>分野別正答率</h3>
+        <h3>分野別</h3>
         <div class="stat-bars-list">${secBarsHtml}</div>
       </section>
 
       <section class="result-review-section">
-        <h3>全問解答・解説レビュー（不正解の問題を自動で開いています）</h3>
+        <h3>解説</h3>
         <div class="review-list">${reviewHtml}</div>
       </section>
     `;

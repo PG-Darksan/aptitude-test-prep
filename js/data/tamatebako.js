@@ -4,17 +4,9 @@
  * すべての設問・文章・データ・解説は本サイトのために完全新規作成されています。
  */
 
-const ABC_OPTIONS = [
-  'A：本文から論理的に正しいと言える',
-  'B：本文から論理的に誤りと言える',
-  'C：本文の情報だけでは判断できない',
-];
+const ABC_OPTIONS = ['正しい', '誤り', '判断できない'];
 
-const ABC_OPTIONS_EN = [
-  'A: Logically TRUE based on the passage',
-  'B: Logically FALSE based on the passage',
-  'C: CANNOT SAY from the passage alone',
-];
+const ABC_OPTIONS_EN = ['TRUE', 'FALSE', 'CANNOT SAY'];
 
 export const tamatebakoQuestions = [
   // ================= 計数：四則逆算 (6問) =================
@@ -27,7 +19,7 @@ export const tamatebakoQuestions = [
     targetSec: 15,
     calculator: 'allowed',
     title: '基本の四則逆算（整数）',
-    question: '次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">□ × 6 − 18 ＝ 54</strong>',
+    question: '<strong class="math-expr">□ × 6 − 18 ＝ 54</strong>',
     options: ['9', '11', '12', '13', '15'],
     answer: 2,
     explanation: {
@@ -48,7 +40,7 @@ export const tamatebakoQuestions = [
     targetSec: 18,
     calculator: 'allowed',
     title: '除数が空欄の逆算',
-    question: '次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">144 ÷ □ ＋ 13 ＝ 29</strong>',
+    question: '<strong class="math-expr">144 ÷ □ ＋ 13 ＝ 29</strong>',
     options: ['6', '8', '9', '12', '16'],
     answer: 2,
     explanation: {
@@ -69,7 +61,7 @@ export const tamatebakoQuestions = [
     targetSec: 20,
     calculator: 'allowed',
     title: '括弧と小数を含む逆算',
-    question: '次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">(□ ＋ 1.6) × 2.5 ＝ 12</strong>',
+    question: '<strong class="math-expr">(□ ＋ 1.6) × 2.5 ＝ 12</strong>',
     options: ['2.8', '3.0', '3.2', '3.4', '3.6'],
     answer: 2,
     explanation: {
@@ -90,7 +82,7 @@ export const tamatebakoQuestions = [
     targetSec: 25,
     calculator: 'allowed',
     title: '分数を含む四則逆算',
-    question: '次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">(3/4) × □ − 1/2 ＝ 5/8</strong>',
+    question: '<strong class="math-expr">(3/4) × □ − 1/2 ＝ 5/8</strong>',
     options: ['1.0', '1.25', '1.5', '1.75', '2.0'],
     answer: 2,
     explanation: {
@@ -111,7 +103,7 @@ export const tamatebakoQuestions = [
     targetSec: 20,
     calculator: 'allowed',
     title: '分母に括弧がある逆算',
-    question: '次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">84 ÷ (□ − 5) ＝ 12</strong>',
+    question: '<strong class="math-expr">84 ÷ (□ − 5) ＝ 12</strong>',
     options: ['7', '10', '12', '14', '17'],
     answer: 2,
     explanation: {
@@ -132,7 +124,7 @@ export const tamatebakoQuestions = [
     targetSec: 20,
     calculator: 'allowed',
     title: '両辺に積がある小数逆算',
-    question: '次の式の □ に入る数値を求めよ。<br><br><strong class="math-expr">2.4 × 1.5 ＝ □ × 0.9</strong>',
+    question: '<strong class="math-expr">2.4 × 1.5 ＝ □ × 0.9</strong>',
     options: ['3.2', '3.6', '4.0', '4.2', '4.5'],
     answer: 2,
     explanation: {
@@ -589,7 +581,7 @@ export const tamatebakoQuestions = [
       sourceNote: '※本サイト独自作成の練習用文章',
     },
     question:
-      '次の設問文について、本文の内容から論理的に判断してA〜Cのうち最も適切なものを選べ。<br><br><strong>【設問文】スーパーフレックス制度を導入して成果を上げている組織では、メンバー間の連携を保つための運用上の工夫が行われている。</strong>',
+      '本文から判断せよ：<br><strong>スーパーフレックス制度を導入して成果を上げている組織では、メンバー間の連携を保つための運用上の工夫が行われている。</strong>',
     options: ABC_OPTIONS,
     answer: 0,
     explanation: {
@@ -619,7 +611,7 @@ export const tamatebakoQuestions = [
       sourceNote: '※本サイト独自作成の練習用文章',
     },
     question:
-      '次の設問文について、本文の内容から論理的に判断してA〜Cのうち最も適切なものを選べ。<br><br><strong>【設問文】スーパーフレックス制度を導入した企業では、従業員の残業時間が導入前よりも大幅に減少している。</strong>',
+      '本文から判断せよ：<br><strong>スーパーフレックス制度を導入した企業では、従業員の残業時間が導入前よりも大幅に減少している。</strong>',
     options: ABC_OPTIONS,
     answer: 2,
     explanation: {
@@ -649,7 +641,7 @@ export const tamatebakoQuestions = [
       sourceNote: '※本サイト独自作成の練習用文章',
     },
     question:
-      '次の設問文について、本文の内容から論理的に判断してA〜Cのうち最も適切なものを選べ。<br><br><strong>【設問文】スーパーフレックス制度は、毎日決まった時間帯に従業員全員の出社を義務づける仕組みである。</strong>',
+      '本文から判断せよ：<br><strong>スーパーフレックス制度は、毎日決まった時間帯に従業員全員の出社を義務づける仕組みである。</strong>',
     options: ABC_OPTIONS,
     answer: 1,
     explanation: {
@@ -679,7 +671,7 @@ export const tamatebakoQuestions = [
       sourceNote: '※本サイト独自作成の練習用文章',
     },
     question:
-      '次の設問文について、本文の内容から論理的に判断してA〜Cのうち最も適切なものを選べ。<br><br><strong>【設問文】現在の完全閉鎖型植物工場では、葉物野菜だけでなく小麦などの穀物類も商業的に広く生産され高い採算性を上げている。</strong>',
+      '本文から判断せよ：<br><strong>現在の完全閉鎖型植物工場では、葉物野菜だけでなく小麦などの穀物類も商業的に広く生産され高い採算性を上げている。</strong>',
     options: ABC_OPTIONS,
     answer: 1,
     explanation: {
@@ -709,7 +701,7 @@ export const tamatebakoQuestions = [
       sourceNote: '※本サイト独自作成の練習用文章',
     },
     question:
-      '次の設問文について、本文の内容から論理的に判断してA〜Cのうち最も適切なものを選べ。<br><br><strong>【設問文】完全閉鎖型の植物工場で栽培されたレタスは、露地栽培のレタスよりもビタミン含有量が高い。</strong>',
+      '本文から判断せよ：<br><strong>完全閉鎖型の植物工場で栽培されたレタスは、露地栽培のレタスよりもビタミン含有量が高い。</strong>',
     options: ABC_OPTIONS,
     answer: 2,
     explanation: {

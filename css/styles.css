@@ -1502,7 +1502,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0.75rem 0.6rem;
+  padding: 2.15rem 0.65rem 0.75rem;
   position: relative;
 }
 
@@ -1513,7 +1513,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 }
 
 .opt-svg-wrap {
-  margin-top: 0.65rem;
   display: flex;
   justify-content: center;
 }
@@ -2441,6 +2440,128 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   .progress-two-col {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Compact Streamlined Layout Additions ---------- */
+.home-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-top-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.home-compact-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.compact-stat-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-color);
+  padding: 0.22rem 0.6rem;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-chip strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.home-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.filter-controls select {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.drill-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.drill-launch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.drill-launch-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.footer-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.site-footer {
+  padding: 0.95rem 1.25rem;
+}
+
+.section-block {
+  margin-bottom: 1.5rem;
+}
+
+.page-head {
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.result-rank-badge {
+  min-width: 82px;
+  padding: 0.75rem 1rem;
+}
+
+.mock-setup-card {
+  gap: 0.8rem;
 }
 
 @media (max-width: 680px) {
