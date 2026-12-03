@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>適性検査ラボ｜SPI・玉手箱・TG-WEB・CAB・GAB・SCOA 完全オリジナル対策演習</title>
+  <meta name="description" content="SPI・玉手箱・TG-WEB・CAB・GAB・SCOAなど日本国内の主要企業適性検査を完全オリジナル問題と無限自動生成ドリルで対策できる無料Web演習サイト。長文・図表・SVG図形・模擬テスト対応。">
+  <meta property="og:title" content="適性検査ラボ｜SPI・玉手箱・TG-WEB・CAB・GAB・SCOA オリジナル対策演習">
+  <meta property="og:description" content="国内主要6種の企業適性検査に対応した完全オリジナル精選問題136問＋7種の無限自動生成ドリル・タイマー付き模擬テスト。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-link" data-nav="home" aria-label="適性検査ラボ ホームへ">
+        <img src="./favicon.svg" alt="" width="32" height="32" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-name">適性検査ラボ</span>
+          <span class="brand-sub">Aptitude Lab JP</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <button type="button" class="nav-item active" data-nav="home" id="nav-home">演習ホーム</button>
+        <button type="button" class="nav-item" data-nav="drill" id="nav-drill">無限ドリル</button>
+        <button type="button" class="nav-item" data-nav="mock" id="nav-mock">模擬テスト</button>
+        <button type="button" class="nav-item" data-nav="guide" id="nav-guide">試験比較</button>
+        <button type="button" class="nav-item" data-nav="progress" id="nav-progress">学習履歴</button>
+        <button type="button" class="nav-item" data-nav="legal" id="nav-legal">著作権・免責</button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="theme-toggle-btn" id="btn-theme-toggle" aria-label="ダークモードに切替">☾ ダーク</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <noscript>
+      <div class="noscript-box">
+        本サイト（適性検査ラボ）の演習機能を利用するには、ブラウザのJavaScriptを有効にしてください。
+      </div>
+    </noscript>
+  </main>
+
+  <!-- Floating Built-in Study Calculator -->
+  <div id="calc-floating-host" class="calc-floating-host hidden" aria-live="off"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>適性検査ラボ（Aptitude Lab JP）</strong>
+          <span>完全オリジナル問題による企業適性検査対策サイト（非公式・オープンソース）</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-nav="guide">試験比較ガイド</button>
+          <button type="button" class="footer-link-btn" data-nav="legal">著作権・商標権・免責事項</button>
+        </div>
+      </div>
+      <p class="footer-legal-note">
+        本サイト内のすべての問題文・長文・図表・図形SVG・解説・自動生成ロジックは独自に新規作成したオリジナル教材であり、各試験の過去問・公式問題や市販問題集の複製は一切含みません。「SPI」「SPI3」は株式会社リクルートマネジメントソリューションズ、「玉手箱」「CAB」「GAB」は日本エス・エイチ・エル株式会社、「TG-WEB」は株式会社ヒューマネージ、「SCOA」は一般社団法人日本経営協会の登録商標です。本サイトはこれら各社とは一切関係のない非公式の学習支援サイトです。
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
