@@ -1,10 +1,15 @@
 /**
  * scripts/verify-questions.mjs
- * Validates all curated questions AND stress-tests all 7 procedural generators.
+ * Validates all 280 curated aptitude questions AND all 36 personality assessment items + evaluator.
  */
 
 import { ALL_QUESTIONS, TEST_META, TEST_ORDER } from '../js/data/index.js';
-import { DRILL_GENERATORS, generateDrillQuestion } from '../js/generators.js';
+import {
+  PERSONALITY_AXES,
+  PERSONALITY_ITEMS,
+  getPersonalityItems,
+  evaluatePersonality,
+} from '../js/data/personality.js';
 
 let errors = 0;
 function fail(msg) {
@@ -12,7 +17,7 @@ function fail(msg) {
   errors++;
 }
 
-// 1. Validate Curated Questions
+// 1. Validate all curated aptitude questions
 const ids = new Set();
 const perTestCounts = {};
 
@@ -35,31 +40,27 @@ for (const q of ALL_QUESTIONS) {
     fail(`Answer index out of range on ${q.id}: ${q.answer}`);
   }
 
-  // Ensure all options are distinct (compare string or SVG content)
   const optKeys = q.options.map((o) =>
     typeof o === 'object' && o !== null ? `${o.svg || ''}|${o.text || ''}` : String(o)
   );
   if (new Set(optKeys).size !== optKeys.length) {
-    fail(`Duplicate option detected on ${q.id}: ${JSON.stringify(optKeys.map((s) => s.slice(0, 60)))}`);
+    fail(`Duplicate option detected on ${q.id}`);
   }
 
-  // Check explanation
   if (!q.explanation || !q.explanation.summary || !Array.isArray(q.explanation.steps) || q.explanation.steps.length === 0) {
     fail(`Incomplete explanation on ${q.id}`);
   }
 
-  // Check summary letter matches answer index when formatted as "(A)".."(E)" or "A："
   const expectedLetter = String.fromCharCode(65 + q.answer);
   const parenMatch = q.explanation.summary.match(/\(([A-E])\)/);
   if (parenMatch && parenMatch[1] !== expectedLetter) {
-    fail(`Explanation letter mismatch on ${q.id}: summary says (${parenMatch[1]}), answer index is ${q.answer} (${expectedLetter})`);
+    fail(`Explanation letter mismatch on ${q.id}: summary says (${parenMatch[1]}), answer is ${expectedLetter}`);
   }
   const abcMatch = q.explanation.summary.match(/正解は\s*([A-C])[： （(]/);
   if (abcMatch && abcMatch[1] !== expectedLetter) {
-    fail(`ABC Explanation letter mismatch on ${q.id}: summary says ${abcMatch[1]}, answer index is ${q.answer} (${expectedLetter})`);
+    fail(`ABC Explanation letter mismatch on ${q.id}: summary says ${abcMatch[1]}, answer is ${expectedLetter}`);
   }
 
-  // Verify no unclosed SVG tags if visualSvg exists
   if (q.visualSvg && q.visualSvg.includes('<svg') && !q.visualSvg.includes('</svg>')) {
     fail(`Unclosed <svg> tag on ${q.id}`);
   }
@@ -68,43 +69,49 @@ for (const q of ALL_QUESTIONS) {
   }
 }
 
-console.log(`✅ Curated questions validated: ${ALL_QUESTIONS.length} total`);
+console.log(`✅ Curated aptitude questions validated: ${ALL_QUESTIONS.length} total`);
 for (const tid of TEST_ORDER) {
   console.log(`   - ${TEST_META[tid].name}: ${perTestCounts[tid] || 0}問`);
 }
 
-// 2. Stress-test all 7 procedural generators (100 runs x 3 difficulties each = 2,100 generated items)
-let totalGenerated = 0;
-for (const gen of DRILL_GENERATORS) {
-  for (const diff of [1, 2, 3]) {
-    for (let i = 0; i < 100; i++) {
-      const q = generateDrillQuestion(gen.id, diff);
-      totalGenerated++;
-      if (!Array.isArray(q.options) || q.options.length !== 5) {
-        fail(`Generator ${gen.id} diff=${diff} produced ${q.options?.length} options`);
-        break;
-      }
-      if (q.answer < 0 || q.answer >= 5) {
-        fail(`Generator ${gen.id} diff=${diff} answer out of range: ${q.answer}`);
-        break;
-      }
-      const optKeys = q.options.map((o) =>
-        typeof o === 'object' && o !== null ? `${o.svg || ''}|${o.text || ''}` : String(o)
-      );
-      if (new Set(optKeys).size !== 5) {
-        fail(`Generator ${gen.id} diff=${diff} produced duplicate options`);
-        break;
-      }
-      const serialized = JSON.stringify({ q: q.question, opts: optKeys, steps: q.explanation.steps });
-      if (serialized.includes('NaN') || serialized.includes('undefined') || serialized.includes('Infinity')) {
-        fail(`Generator ${gen.id} diff=${diff} produced NaN/undefined/Infinity: ${q.question}`);
-        break;
-      }
-    }
-  }
+// 2. Validate personality items & evaluator
+const pIds = new Set();
+const axisSet = new Set(PERSONALITY_AXES.map((a) => a.id));
+for (const it of PERSONALITY_ITEMS) {
+  if (!it.id || pIds.has(it.id)) fail(`Invalid/duplicate personality id: ${it.id}`);
+  pIds.add(it.id);
+  if (!it.a || !it.b) fail(`Missing A/B text on personality item ${it.id}`);
+  if (!it.lieScale && !axisSet.has(it.axis)) fail(`Invalid axis on ${it.id}`);
 }
 
-console.log(`✅ Procedural generators stress-tested: ${totalGenerated} generated questions across ${DRILL_GENERATORS.length} generators`);
+const fullItems = getPersonalityItems('full');
+const quickItems = getPersonalityItems('quick');
+if (fullItems.length !== 36) fail(`Expected 36 full personality items, got ${fullItems.length}`);
+if (quickItems.length !== 20) fail(`Expected 20 quick personality items, got ${quickItems.length}`);
+
+// Consistent honest answers test
+const honestAnswers = {};
+fullItems.forEach((it) => {
+  if (it.lieScale) honestAnswers[it.id] = it.idealVal === 3 ? 0 : 3;
+  else honestAnswers[it.id] = it.aIsPositive ? 3 : 0;
+});
+const honestRes = evaluatePersonality(fullItems, honestAnswers);
+if (honestRes.consistencyPct !== 100) {
+  fail(`Expected 100% consistency for fully consistent honest answers, got ${honestRes.consistencyPct}%`);
+}
+
+// Contradictory + lie-scale test
+const fakeAnswers = {};
+fullItems.forEach((it) => {
+  if (it.lieScale) fakeAnswers[it.id] = it.idealVal;
+  else fakeAnswers[it.id] = 3; // Always A regardless of reverse coding
+});
+const fakeRes = evaluatePersonality(fullItems, fakeAnswers);
+if (fakeRes.consistencyPct >= 50 || fakeRes.consistencyStatus.grade !== '要注意') {
+  fail(`Expected low consistency '要注意' for contradictory+lie answers, got ${fakeRes.consistencyPct}% (${fakeRes.consistencyStatus.grade})`);
+}
+
+console.log(`✅ Personality assessment validated: ${PERSONALITY_ITEMS.length} items (quick: ${quickItems.length}, full: ${fullItems.length})`);
 
 if (errors > 0) {
   console.error(`\nFound ${errors} error(s).`);

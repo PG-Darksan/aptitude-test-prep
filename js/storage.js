@@ -1,16 +1,16 @@
 /**
  * storage.js
- * LocalStorage-backed study history, bookmarks, wrong-question tracking, mock exam history, and theme settings.
+ * LocalStorage-backed study history, bookmarks, wrong-question tracking, mock history, personality result, and theme.
  */
 
 const STORAGE_KEY = 'aptitude_lab_jp_v1';
 
 const DEFAULT_STATE = {
-  theme: 'light', // 'light' | 'dark'
-  answers: {}, // { [questionId]: { attempts, correctCount, lastCorrect, lastTimeSec, updatedAt } }
-  bookmarks: [], // string[]
-  drillStats: {}, // { [generatorId]: { total, correct, totalSec, bestStreak, currentStreak } }
-  mockHistory: [], // Array<{ id, testId, label, score, total, pct, elapsedSec, date }>
+  theme: 'light',
+  answers: {},
+  bookmarks: [],
+  mockHistory: [],
+  personalityResult: null,
 };
 
 export function loadState() {
@@ -23,8 +23,8 @@ export function loadState() {
       ...parsed,
       answers: parsed.answers || {},
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
-      drillStats: parsed.drillStats || {},
       mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
+      personalityResult: parsed.personalityResult || null,
     };
   } catch {
     return structuredClone(DEFAULT_STATE);
@@ -69,25 +69,6 @@ export function toggleBookmark(state, questionId) {
   }
 }
 
-export function recordDrillResult(state, generatorId, isCorrect, elapsedSec) {
-  const prev = state.drillStats[generatorId] || {
-    total: 0,
-    correct: 0,
-    totalSec: 0,
-    bestStreak: 0,
-    currentStreak: 0,
-  };
-  const nextStreak = isCorrect ? prev.currentStreak + 1 : 0;
-  state.drillStats[generatorId] = {
-    total: prev.total + 1,
-    correct: prev.correct + (isCorrect ? 1 : 0),
-    totalSec: prev.totalSec + Math.max(1, Math.round(elapsedSec)),
-    currentStreak: nextStreak,
-    bestStreak: Math.max(prev.bestStreak, nextStreak),
-  };
-  saveState(state);
-}
-
 export function recordMockResult(state, result) {
   state.mockHistory.unshift({
     ...result,
@@ -97,6 +78,11 @@ export function recordMockResult(state, result) {
   if (state.mockHistory.length > 30) {
     state.mockHistory.length = 30;
   }
+  saveState(state);
+}
+
+export function savePersonalityResult(state, result) {
+  state.personalityResult = result;
   saveState(state);
 }
 

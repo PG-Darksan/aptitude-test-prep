@@ -676,3 +676,88 @@ export function renderLineChart({ title, unit, labels, series, minVal = 0, maxVa
     </svg>
   </div>`;
 }
+
+// ============================================================================
+// 7. TG-WEB Orthographic 3-View Block Grid Renderer (正面図・右側面図・上面図)
+//    views: Array of { title, rows: number[][] (1=filled, 0=empty) }
+// ============================================================================
+export function renderOrthoViews(views) {
+  const cell = 24;
+  const blocks = views
+    .map((v) => {
+      const nRow = v.rows.length;
+      const nCol = v.rows[0].length;
+      const w = nCol * cell + 8;
+      const h = nRow * cell + 8;
+      let rects = '';
+      for (let r = 0; r < nRow; r++) {
+        for (let c = 0; c < nCol; c++) {
+          const x = 4 + c * cell;
+          const y = 4 + r * cell;
+          if (v.rows[r][c]) {
+            rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${C.accent}" fill-opacity="0.18" stroke="${C.ink}" stroke-width="2"/>`;
+          } else {
+            rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="none" stroke="${C.grid}" stroke-width="1" stroke-dasharray="2 2"/>`;
+          }
+        }
+      }
+      return `<div class="ortho-item">
+        <div class="ortho-label">${v.title}</div>
+        <svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${v.title}">${rects}</svg>
+      </div>`;
+    })
+    .join('');
+
+  return `<div class="ortho-board">${blocks}</div>`;
+}
+
+// ============================================================================
+// 8. 6-Axis Radar Chart Renderer (性格診断レポート用)
+//    axes: Array of { label: string, score: number (0..100) }
+// ============================================================================
+export function renderRadarChart(axes, size = 290) {
+  const cx = 150;
+  const cy = 148;
+  const maxR = 96;
+  const n = axes.length;
+
+  const pt = (idx, ratio) => {
+    const a = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+    return [cx + Math.cos(a) * maxR * ratio, cy + Math.sin(a) * maxR * ratio];
+  };
+
+  let grid = '';
+  [0.25, 0.5, 0.75, 1].forEach((r) => {
+    const pts = axes.map((_, i) => pt(i, r).map((v) => v.toFixed(1)).join(',')).join(' ');
+    grid += `<polygon points="${pts}" fill="none" stroke="${C.grid}" stroke-width="${r === 1 ? 1.5 : 1}"/>`;
+  });
+
+  let spokes = '';
+  let labels = '';
+  axes.forEach((ax, i) => {
+    const [ex, ey] = pt(i, 1);
+    spokes += `<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${C.grid}" stroke-width="1"/>`;
+    const [lx, ly] = pt(i, 1.24);
+    const anchor = Math.abs(lx - cx) < 10 ? 'middle' : lx > cx ? 'start' : 'end';
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="${C.ink}" font-family="Noto Sans JP, sans-serif">${ax.label}</text>`;
+  });
+
+  const dataPts = axes.map((ax, i) => pt(i, Math.max(0.08, Math.min(1, ax.score / 100))));
+  const poly = dataPts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+  const dots = dataPts
+    .map(
+      (p) =>
+        `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.2" fill="${C.accent}" stroke="${C.bg}" stroke-width="1.8"/>`
+    )
+    .join('');
+
+  return `<svg viewBox="0 0 300 296" width="${size}" height="${size}" class="radar-svg" role="img" aria-label="性格診断6軸レーダーチャート">
+    ${grid}
+    ${spokes}
+    <polygon points="${poly}" fill="${C.accent}" fill-opacity="0.22" stroke="${C.accent}" stroke-width="2.4" stroke-linejoin="round"/>
+    ${dots}
+    ${labels}
+  </svg>`;
+}
+
+

@@ -1,6 +1,6 @@
 /**
  * app.js
- * 適性検査ラボ メインSPAコントローラ（簡潔・機能重視UI）
+ * 適性検査ラボ メインSPAコントローラ（厳選280問＋模擬テスト＋性格診断）
  */
 
 import {
@@ -10,19 +10,18 @@ import {
   getQuestionsByTest,
   getTestSections,
 } from './data/index.js';
-import { DRILL_GENERATORS, generateDrillQuestion } from './generators.js';
 import { TEST_COMPARISON, LEGAL_NOTICE } from './guide-data.js';
 import {
   loadState,
   saveState,
   recordQuestionAttempt,
   toggleBookmark,
-  recordDrillResult,
   resetAllProgress,
 } from './storage.js';
 import { createCalculatorWidget } from './components/calculator.js';
 import { renderQuestionWorkspace } from './components/question-view.js';
 import { createMockExamController } from './components/mock-exam.js';
+import { createPersonalityController } from './components/personality-view.js';
 
 let appState = loadState();
 let currentView = 'home';
@@ -34,12 +33,6 @@ let practiceFilter = {
   status: 'all',
 };
 let practiceSession = null;
-
-let drillConfig = {
-  generatorId: 'tamatebako_reverse',
-  difficulty: 2,
-};
-let drillSession = null;
 
 const mainEl = document.getElementById('app-main');
 const calcHostEl = document.getElementById('calc-floating-host');
@@ -64,6 +57,11 @@ const mockController = createMockExamController({
   onStateUpdated: () => {},
 });
 
+const personalityController = createPersonalityController({
+  container: mainEl,
+  appState,
+});
+
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   appState.theme = theme;
@@ -78,10 +76,6 @@ function clearActiveTimers() {
   if (practiceSession && practiceSession.timerId) {
     clearInterval(practiceSession.timerId);
     practiceSession.timerId = null;
-  }
-  if (drillSession && drillSession.timerId) {
-    clearInterval(drillSession.timerId);
-    drillSession.timerId = null;
   }
   mockController.cleanup();
 }
@@ -108,13 +102,12 @@ function navigate(view, opts = {}) {
     case 'practice':
       startPracticeSession(opts.questions || getFilteredQuestions());
       break;
-    case 'drill':
-      if (opts.generatorId) drillConfig.generatorId = opts.generatorId;
-      renderDrillView();
-      break;
     case 'mock':
       if (opts.testId) mockController.startMock(opts.testId);
       else mockController.showSetup();
+      break;
+    case 'personality':
+      personalityController.showIntro();
       break;
     case 'guide':
       renderGuideView();
@@ -164,7 +157,7 @@ function getTestStats(testId) {
 }
 
 // ============================================================================
-// VIEW 1: 演習ホーム（コンパクト）
+// VIEW 1: 演習ホーム
 // ============================================================================
 function renderHomeView() {
   const totalCurated = ALL_QUESTIONS.length;
@@ -216,7 +209,7 @@ function renderHomeView() {
       <div class="home-top-actions">
         <button type="button" class="btn btn-soft btn-sm" id="btn-review-wrong" ${wrongCount === 0 ? 'disabled' : ''}>誤答復習 (${wrongCount})</button>
         <button type="button" class="btn btn-soft btn-sm" id="btn-review-bm" ${bmCount === 0 ? 'disabled' : ''}>保存 (${bmCount})</button>
-        <button type="button" class="btn btn-outline btn-sm" id="hero-go-drill">∞ 無限ドリル</button>
+        <button type="button" class="btn btn-outline btn-sm" id="hero-go-personality">性格診断</button>
         <button type="button" class="btn btn-primary btn-sm" id="hero-go-mock">模擬テスト</button>
       </div>
     </section>
@@ -261,23 +254,9 @@ function renderHomeView() {
         </div>
       </div>
     </section>
-
-    <section class="section-block">
-      <div class="section-head-row">
-        <h2 class="section-title">無限ドリル（自動生成）</h2>
-      </div>
-      <div class="drill-chip-grid">
-        ${DRILL_GENERATORS.map(
-          (g) => `<button type="button" class="drill-launch-chip" data-launch-drill="${g.id}">
-            <span class="test-pill pill-${TEST_META[g.test].color}">${TEST_META[g.test].name}</span>
-            <span class="drill-chip-name">${g.name.replace(/^[^・]+・/, '')}</span>
-          </button>`
-        ).join('')}
-      </div>
-    </section>
   `;
 
-  mainEl.querySelector('#hero-go-drill').addEventListener('click', () => navigate('drill'));
+  mainEl.querySelector('#hero-go-personality').addEventListener('click', () => navigate('personality'));
   mainEl.querySelector('#hero-go-mock').addEventListener('click', () => navigate('mock'));
 
   mainEl.querySelector('#btn-review-wrong').addEventListener('click', () => {
@@ -299,10 +278,6 @@ function renderHomeView() {
 
   mainEl.querySelectorAll('[data-quick-mock]').forEach((btn) => {
     btn.addEventListener('click', () => navigate('mock', { testId: btn.dataset.quickMock }));
-  });
-
-  mainEl.querySelectorAll('[data-launch-drill]').forEach((btn) => {
-    btn.addEventListener('click', () => navigate('drill', { generatorId: btn.dataset.launchDrill }));
   });
 
   mainEl.querySelector('#flt-test').addEventListener('change', (e) => {
@@ -466,156 +441,7 @@ function renderPracticeView() {
 }
 
 // ============================================================================
-// VIEW 3: 無限ドリル
-// ============================================================================
-function nextDrillQuestion() {
-  if (drillSession && drillSession.timerId) clearInterval(drillSession.timerId);
-  const q = generateDrillQuestion(drillConfig.generatorId, drillConfig.difficulty);
-  if (!drillSession || drillSession.generatorId !== drillConfig.generatorId) {
-    drillSession = {
-      generatorId: drillConfig.generatorId,
-      question: q,
-      count: 0,
-      correct: 0,
-      streak: 0,
-      totalSec: 0,
-      selected: null,
-      revealed: false,
-      startMs: Date.now(),
-      elapsedSec: 0,
-      timerId: null,
-      scratchText: '',
-    };
-  } else {
-    drillSession.question = q;
-    drillSession.selected = null;
-    drillSession.revealed = false;
-    drillSession.startMs = Date.now();
-    drillSession.elapsedSec = 0;
-    drillSession.scratchText = '';
-  }
-
-  drillSession.timerId = setInterval(() => {
-    if (!drillSession || drillSession.revealed) return;
-    drillSession.elapsedSec = Math.floor((Date.now() - drillSession.startMs) / 1000);
-    const el = document.getElementById('practice-timer-display');
-    if (el) el.textContent = `${drillSession.elapsedSec}秒`;
-  }, 1000);
-}
-
-function renderDrillView() {
-  if (!drillSession || drillSession.generatorId !== drillConfig.generatorId) {
-    nextDrillQuestion();
-  }
-  const genMeta = DRILL_GENERATORS.find((g) => g.id === drillConfig.generatorId) || DRILL_GENERATORS[0];
-  const savedStat = appState.drillStats[drillConfig.generatorId] || {
-    total: 0,
-    correct: 0,
-    totalSec: 0,
-    bestStreak: 0,
-  };
-  const avgSec =
-    drillSession.count > 0
-      ? (drillSession.totalSec / drillSession.count).toFixed(1)
-      : savedStat.total > 0
-      ? (savedStat.totalSec / savedStat.total).toFixed(1)
-      : '—';
-
-  const tabsHtml = DRILL_GENERATORS.map(
-    (g) => `<button type="button" class="drill-tab ${g.id === drillConfig.generatorId ? 'active' : ''}" data-drill-pick="${g.id}">
-      <span class="drill-tab-test">${TEST_META[g.test].name}</span>
-      <span>${g.name.replace(/^[^・]+・/, '')}</span>
-    </button>`
-  ).join('');
-
-  mainEl.innerHTML = `
-    <div class="drill-selector-bar" role="tablist" aria-label="ドリル種別">
-      ${tabsHtml}
-    </div>
-
-    <div class="drill-control-strip">
-      <div class="drill-diff-group">
-        ${[1, 2, 3]
-          .map(
-            (d) => `<button type="button" class="chip-btn ${drillConfig.difficulty === d ? 'active' : ''}" data-drill-diff="${d}">
-            ${d === 1 ? '基礎' : d === 2 ? '標準' : '発展'}
-          </button>`
-          )
-          .join('')}
-      </div>
-      <div class="drill-live-stats">
-        <span><strong>${drillSession.correct}</strong>/${drillSession.count}</span>
-        <span>連続 <strong>${drillSession.streak}</strong></span>
-        <span>平均 <strong>${avgSec}</strong>秒</span>
-      </div>
-    </div>
-
-    <div id="drill-q-slot"></div>
-  `;
-
-  mainEl.querySelectorAll('[data-drill-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      drillConfig.generatorId = btn.dataset.drillPick;
-      drillSession = null;
-      renderDrillView();
-    });
-  });
-
-  mainEl.querySelectorAll('[data-drill-diff]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      drillConfig.difficulty = Number(btn.dataset.drillDiff);
-      nextDrillQuestion();
-      renderDrillView();
-    });
-  });
-
-  const slot = mainEl.querySelector('#drill-q-slot');
-  renderQuestionWorkspace(slot, {
-    question: drillSession.question,
-    index: drillSession.count,
-    total: '∞',
-    selectedOption: drillSession.selected,
-    revealed: drillSession.revealed,
-    isBookmarked: false,
-    elapsedSec: drillSession.elapsedSec,
-    scratchText: drillSession.scratchText,
-    onSelect: (idx) => {
-      if (drillSession.revealed) return;
-      drillSession.selected = idx;
-      renderDrillView();
-    },
-    onSubmit: () => {
-      if (drillSession.selected === null || drillSession.revealed) return;
-      drillSession.revealed = true;
-      drillSession.elapsedSec = Math.max(1, Math.round((Date.now() - drillSession.startMs) / 1000));
-      const isOk = drillSession.selected === drillSession.question.answer;
-      drillSession.count++;
-      drillSession.totalSec += drillSession.elapsedSec;
-      if (isOk) {
-        drillSession.correct++;
-        drillSession.streak++;
-      } else {
-        drillSession.streak = 0;
-      }
-      recordDrillResult(appState, genMeta.id, isOk, drillSession.elapsedSec);
-      renderDrillView();
-    },
-    onNext: () => {
-      nextDrillQuestion();
-      renderDrillView();
-    },
-    onToggleCalc: () => toggleCalculator(),
-    onScratchChange: (v) => {
-      drillSession.scratchText = v;
-    },
-  });
-
-  const bmBtn = slot.querySelector('[data-action="bookmark"]');
-  if (bmBtn) bmBtn.remove();
-}
-
-// ============================================================================
-// VIEW 4: 試験比較
+// VIEW 3: 試験比較
 // ============================================================================
 function renderGuideView() {
   const rowsHtml = TEST_COMPARISON.map(
@@ -658,7 +484,7 @@ function renderGuideView() {
 }
 
 // ============================================================================
-// VIEW 5: 学習履歴
+// VIEW 4: 学習履歴
 // ============================================================================
 function renderProgressView() {
   const totalCurated = ALL_QUESTIONS.length;
@@ -697,21 +523,7 @@ function renderProgressView() {
     .sort((a, b) => a.pct - b.pct)
     .slice(0, 6);
 
-  const drillRows = DRILL_GENERATORS.map((g) => {
-    const st = appState.drillStats[g.id];
-    if (!st || st.total === 0) {
-      return `<tr><td>${g.name}</td><td class="num-cell">0</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">—</td></tr>`;
-    }
-    const pct = Math.round((st.correct / st.total) * 100);
-    const avg = (st.totalSec / st.total).toFixed(1);
-    return `<tr>
-      <td>${g.name}</td>
-      <td class="num-cell">${st.total}</td>
-      <td class="num-cell">${pct}%</td>
-      <td class="num-cell">${avg}秒</td>
-      <td class="num-cell">${st.bestStreak}</td>
-    </tr>`;
-  }).join('');
+  const pSaved = appState.personalityResult;
 
   mainEl.innerHTML = `
     <div class="page-head">
@@ -773,21 +585,22 @@ function renderProgressView() {
       </section>
     </div>
 
-    <section class="section-block">
-      <div class="data-table-card">
-        <div class="data-table-header">
-          <span class="data-table-caption">無限ドリル記録</span>
-        </div>
-        <div class="table-scroll">
-          <table class="apt-table">
-            <thead>
-              <tr><th>ドリル</th><th>解答数</th><th>正答率</th><th>平均</th><th>最高連続</th></tr>
-            </thead>
-            <tbody>${drillRows}</tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+    ${
+      pSaved
+        ? `<section class="panel-card">
+            <div class="p-last-head">
+              <div>
+                <span class="meta-chip">性格診断</span>
+                <h3>${pSaved.archetypeName}</h3>
+              </div>
+              <div class="page-head-actions">
+                <span class="verdict-pill ${pSaved.consistencyCls}">一貫性 ${pSaved.consistencyPct}%</span>
+                <button type="button" class="btn btn-soft btn-sm" id="prog-go-personality">詳細を見る</button>
+              </div>
+            </div>
+          </section>`
+        : ''
+    }
   `;
 
   mainEl.querySelector('#prog-review-wrong').addEventListener('click', () => {
@@ -802,6 +615,7 @@ function renderProgressView() {
       if (weakList[idx]) navigate('practice', { questions: weakList[idx].qs });
     });
   });
+  mainEl.querySelector('#prog-go-personality')?.addEventListener('click', () => navigate('personality'));
 
   mainEl.querySelector('#btn-export-data').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
@@ -822,7 +636,7 @@ function renderProgressView() {
 }
 
 // ============================================================================
-// VIEW 6: 著作権・商標権・免責事項
+// VIEW 5: 著作権・商標権・免責事項
 // ============================================================================
 function renderLegalView() {
   const blocksHtml = LEGAL_NOTICE.items
@@ -854,8 +668,13 @@ document.addEventListener('keydown', (e) => {
   const tag = e.target.tagName;
   if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
 
+  if (currentView === 'personality' && personalityController.isActive()) {
+    personalityController.handleKey(e.key);
+    return;
+  }
+
   if (e.key === 'c' || e.key === 'C') {
-    if (currentView === 'practice' || currentView === 'drill' || currentView === 'mock') {
+    if (currentView === 'practice' || currentView === 'mock') {
       toggleCalculator();
     }
     return;
@@ -878,21 +697,6 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'b' || e.key === 'B') {
       toggleBookmark(appState, q.id);
       renderPracticeView();
-    }
-  } else if (currentView === 'drill' && drillSession) {
-    const q = drillSession.question;
-    if (e.key >= '1' && e.key <= '5' && !drillSession.revealed) {
-      const idx = Number(e.key) - 1;
-      if (idx < q.options.length) {
-        drillSession.selected = idx;
-        renderDrillView();
-      }
-    } else if (e.key === 'Enter') {
-      if (!drillSession.revealed && drillSession.selected !== null) {
-        mainEl.querySelector('[data-action="submit"]')?.click();
-      } else if (drillSession.revealed) {
-        mainEl.querySelector('[data-action="next"]')?.click();
-      }
     }
   }
 });
