@@ -462,15 +462,15 @@ export function evaluatePersonality(items, answersMap) {
     Math.round(100 - (pairCount > 0 ? (contradictions / pairCount) * 65 : 0) - (lieTotal > 0 ? (lieHits / lieTotal) * 35 : 0))
   );
 
-  let consistencyStatus = { grade: '良好', cls: 'pill-ok', note: '回答の一貫性が高く、自然な傾向が出ています。' };
+  let consistencyStatus = { grade: '良好', cls: 'pill-ok', note: '回答の一貫性が高く、自然な傾向' };
   if (lieHits >= Math.max(2, Math.ceil(lieTotal * 0.5)) || consistencyPct < 60) {
     consistencyStatus = {
       grade: '要注意',
       cls: 'pill-ng',
       note:
         lieHits >= 2
-          ? '極端に「完璧すぎる」回答が多く見られます。本番では無理に良く見せようとせず素直に答える方が一貫性評価が上がります。'
-          : `同じ特性への回答にブレが見られました（${contradictedAxes.join('・')}）。直感で一貫して答える練習をしましょう。`,
+          ? '極端に「完璧すぎる」回答が多い。無理に良く見せず素直に答える方が一貫性評価が上がる'
+          : `同じ特性への回答にブレあり（${contradictedAxes.join('・')}）。直感で一貫して答える練習が必要`,
     };
   } else if (contradictions >= 1 || lieHits >= 1) {
     consistencyStatus = {
@@ -478,8 +478,8 @@ export function evaluatePersonality(items, answersMap) {
       cls: 'pill-mid',
       note:
         contradictedAxes.length > 0
-          ? `一部で回答の揺れがありました（${contradictedAxes.join('・')}）。本番では迷いすぎず普段の行動基準で揃えると安定します。`
-          : '概ね自然ですが、極端な理想回答は控えめにするとさらに信頼度が高まります。',
+          ? `一部で回答に揺れあり（${contradictedAxes.join('・')}）。本番では迷わず普段の行動基準で揃える`
+          : '概ね自然。極端な理想回答を控えるとさらに信頼度が高まる',
     };
   }
 
