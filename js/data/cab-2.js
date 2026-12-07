@@ -143,7 +143,7 @@ export const cabQuestionsExtra = [
     options: ['7,200', '7,500', '8,000', '8,400', '8,800'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8,000 です。',
+      summary: '正解は (C) 8,000',
       steps: ['125 ＝ 1,000 ÷ 8 を利用する。', '64 ÷ 8 = 8 → 8 × 1,000 = 8,000。'],
       tip: '「×125 ＝ ÷8 × 1,000」はCAB暗算の頻出パターン',
     },
@@ -161,7 +161,7 @@ export const cabQuestionsExtra = [
     options: ['713', '723', '733', '743', '753'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 723 です。',
+      summary: '正解は (B) 723',
       steps: ['先に 834 + 168 = 1,002 を作ると速い。', '1,002 − 279 = 723。'],
       tip: '足し算同士で1,000に近いキリのよい数を先に作ると繰下がりミスが減る',
     },
@@ -179,7 +179,7 @@ export const cabQuestionsExtra = [
     options: ['520', '540', '560', '580', '600'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 560 です。',
+      summary: '正解は (C) 560',
       steps: ['先に 640 ÷ 8 = 80 を求める。', '80 × 7 = 560（または 640 − 80 = 560）。'],
       tip: '「7/8を掛ける＝全体から1/8を引く」と考えると引き算1回で即答できる',
     },
@@ -197,7 +197,7 @@ export const cabQuestionsExtra = [
     options: ['58', '62', '64', '66', '68'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 64 です。',
+      summary: '正解は (C) 64',
       steps: ['34 × 60 = 2,040 を基準にする。', '残り 2,176 − 2,040 = 136 → 136 ÷ 34 = 4 → 合計 64。'],
       tip: '一の位も検算：34の「4」× 答えの「4」＝ 下1桁「6」（2,176と一致）。',
     },
@@ -215,7 +215,7 @@ export const cabQuestionsExtra = [
     options: ['80', '85', '90', '95', '100'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 90 です。',
+      summary: '正解は (C) 90',
       steps: ['12.5% ＝ 1/8 なので、720 ÷ 8 = 90。'],
       tip: '12.5%＝1/8、25%＝1/4、37.5%＝3/8、62.5%＝5/8 の対応を覚えると暗算が速くなる',
     },
@@ -253,7 +253,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '毎ステップ「①全体が右へ1つ循環シフト」したうえで「②中央の図形だけ白黒が反転」している。',
         '4番目を右へ1つシフトし、中央の白黒を反転させると (C) と一致。',
@@ -286,7 +286,7 @@ export const cabQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '矢印：45° → 90° → 135° → 180° と時計回りに45°ずつ回転 → 5番目は 225°（左下向き）。',
         '角の青い点：左下 → 右下 → 右上 → 左上 と反時計回りに1角ずつ移動 → 5番目は左下。',
@@ -320,7 +320,7 @@ export const cabQuestionsExtra = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '丸：左上(黒) → 右上(白) → 右下(黒) → 左下(白) と時計回りに1マス移動しながら白黒交互に変化 → 5番目は左上(黒)。',
         '■：左下 → 右下 → 右上 → 左上 と反時計回りに1マス移動（黒のまま） → 5番目は左下。よって (A)。',
@@ -353,7 +353,7 @@ export const cabQuestionsExtra = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '丸印の棒：6時(180°) → 4時半(135°) → 3時(90°) → 1時半(45°) と反時計回りに45°ずつ回転 → 5番目は12時(0°：丸印が上)。',
         '中央図形：○→□→△→○ の3周期かつ黒・白交互 → 5番目は黒の■。よって (C)。',
@@ -392,7 +392,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 3,
     explanation: {
-      summary: '正解は (D) です。',
+      summary: '正解は (D)',
       steps: [
         '毎回「右へ1つ循環シフト」＋「3つすべての白黒反転」を同時に行っている。',
         '4番目 [○, ■, △] を右シフト → [△, ○, ■] → 全白黒反転 → [▲, ●, □] となり (D) が正解。',
@@ -622,7 +622,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 4,
     explanation: {
-      summary: '正解は (E) です。',
+      summary: '正解は (E)',
       steps: [
         '右図から逆順に「H（左右反転）→ I（白黒反転）→ R逆（反時計回り90°）」を戻す。',
         '空白マス：左下 → (H)右下 → (I)右下 → (反時計90°)右上。',
@@ -667,7 +667,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '例1：★＝上下反転、例2：◆＝反時計回り90°回転、例3：●＝白黒反転。',
         '空白マスを追跡：右下 → (★)右上 → (◆)左上 → (●)左上。',
@@ -710,7 +710,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '△＝中央と右を入替、□＝両端の白黒反転、○＝形を1段階進める（○→□→△→○）。',
         '[▲, ○, ■] → (○)[●, □, ▲] → (△)[●, ▲, □] → (□)[○, ▲, ■] → (C)。',
@@ -752,7 +752,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '★＝右シフト、▲＝全白黒反転、●＝左と中央を入替。',
         '3要素で「右シフト2回」は「左シフト1回」と同じ。全反転▲は位置操作と順序を入れ替えても結果は同じ。',
@@ -798,7 +798,7 @@ export const cabQuestionsExtra = [
     ),
     answer: 3,
     explanation: {
-      summary: '正解は (D) です。',
+      summary: '正解は (D)',
       steps: [
         '例1より α＝時計回り90°回転。',
         '例2でα適用後の図形と出力を見比べると左右が入れ替わっている → β＝左右反転。',
@@ -831,7 +831,7 @@ export const cabQuestionsExtra = [
     options: ['P のみ', 'P Q', 'P R', 'Q R', 'P Q R'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) P R です。',
+      summary: '正解は (C) P R',
       steps: [
         'P＝左へ1つ循環シフト、Q＝中央のみ白黒反転、R＝すべてサイズ反転（大⇔小）。',
         '例4では左端の●が右端へ移り（左シフトP）、全体が小さくなっている（R）。色は [黒, 白, 黒] → [白, 黒, 黒] とシフトのまま不変（Qは未使用）。よって P R。',

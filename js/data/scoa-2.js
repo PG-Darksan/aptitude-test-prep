@@ -24,9 +24,9 @@ export const scoaQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: ['朝に出した命令を夕方には改めることから、方針が頻繁に変わって一貫性がないこと（批判的な意味合い）を指す。'],
-      tip: '文字通り「朝に令し、暮れに改める」と漢字を分解すると意味が直結します。',
+      tip: '文字通り「朝に令し、暮れに改める」と漢字を分解すると意味が直結する',
     },
   },
   {
@@ -42,7 +42,7 @@ export const scoaQuestionsExtra = [
     options: ['そうさつ', 'そうさい', 'あいさつ', 'しょうさい', 'しょうさつ'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) そうさい です。',
+      summary: '正解は (B) そうさい',
       steps: ['相殺＝「そうさい」（差し引きして帳消しにすること）。「そうさつ」は誤読。'],
       tip: 'SCOA頻出の難読ビジネス語：相殺（そうさい）、進捗（しんちょく）、踏襲（とうしゅう）、網羅（もうら）。',
     },
@@ -60,7 +60,7 @@ export const scoaQuestionsExtra = [
     options: ['和解', '崩壊', '融解', '誤解', '氷解'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 崩壊 です。',
+      summary: '正解は (B) 崩壊',
       steps: ['瓦解＝屋根瓦が崩れ落ちるように組織や計画が一気に崩れること。「崩壊」が類義語。'],
       tip: '「氷解（疑問がすっきり解ける）」や「融解（溶ける）」と混同しない',
     },
@@ -79,7 +79,7 @@ export const scoaQuestionsExtra = [
     options: ['受身', '可能', '自発', '尊敬', '使役'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 尊敬 です。',
+      summary: '正解は (D) 尊敬',
       steps: ['「社長が発言する」という目上の人物の動作を高める「尊敬」の助動詞（られる／れる）。'],
       tip: '「〜なさる」と言い換えて自然なら尊敬、「〜できる」なら可能、「〜に〜される」なら受身。',
     },
@@ -103,7 +103,7 @@ export const scoaQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: ['「人への親切は（相手のためだけでなく）巡り巡って自分のためになる」が本来の意味。(A)は代表的な誤用。'],
       tip: '「人の為ならず（＝人のためだけではない → 自分のためだ）」と補って覚える',
     },
@@ -123,7 +123,7 @@ export const scoaQuestionsExtra = [
     options: ['1', '2', '3', '4', '5'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 2 です。',
+      summary: '正解は (B) 2',
       steps: ['因数分解：(x − 3)(x − 5) = 0 → x = 3, 5。', '差 ＝ 5 − 3 = 2。'],
       tip: '足して8、掛けて15のペア（3と5）を九九感覚で即答する',
     },
@@ -141,7 +141,7 @@ export const scoaQuestionsExtra = [
     options: ['24cm²', '28cm²', '30cm²', '32.5cm²', '60cm²'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 30cm² です。',
+      summary: '正解は (C) 30cm²',
       steps: [
         '残りの1辺 ＝ √(13² − 5²) = √(169 − 25) = √144 = 12cm。',
         '面積 ＝ 5 × 12 ÷ 2 = 30cm²。',
@@ -162,7 +162,7 @@ export const scoaQuestionsExtra = [
     options: ['2√3', '3√3', '4√3', '5√3', '6√3'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 4√3 です。',
+      summary: '正解は (C) 4√3',
       steps: ['√75 = 5√3、√27 = 3√3、√12 = 2√3。', '(5 − 3 + 2)√3 = 4√3。'],
       tip: '3つの数（75, 27, 12）がすべて3の倍数と気づけば即座に √3 で括れる',
     },
@@ -180,7 +180,7 @@ export const scoaQuestionsExtra = [
     options: ['3', '5', '6', '7', '9'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 7 です。',
+      summary: '正解は (D) 7',
       steps: ['2x + 1 = −x + 10 → 3x = 9 → x = 3。', 'y = 2(3) + 1 = 7。'],
       tip: 'x=3 が出たところで (A) を選ばず、「y座標」を問われている点を確認する',
     },
@@ -198,7 +198,7 @@ export const scoaQuestionsExtra = [
     options: ['2', '4', '8', '16', '32'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8 です。',
+      summary: '正解は (C) 8',
       steps: ['底をすべて2に揃える：4² = (2²)² = 2⁴、8² = (2³)² = 2⁶。', '2⁵ × 2⁴ ÷ 2⁶ = 2^(5+4−6) = 2³ = 8。'],
       tip: '掛け算は指数の足し算、割り算は指数の引き算に直すと大きな掛け算を避けられる',
     },
@@ -218,7 +218,7 @@ export const scoaQuestionsExtra = [
     options: ['16試合', '30試合', '31試合', '32試合', '63試合'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 31試合 です。',
+      summary: '正解は (C) 31試合',
       steps: ['1試合ごとに必ず1チームが敗退する。優勝1チームを残して31チームが敗退する必要があるため、総試合数は 32 − 1 = 31試合。'],
       tip: 'トーナメント総試合数は参加数 n に対して常に「n − 1 試合」（シードの有無に無関係）',
     },
@@ -236,7 +236,7 @@ export const scoaQuestionsExtra = [
     options: ['0°', '5°', '10°', '15°', '20°'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 10° です。',
+      summary: '正解は (C) 10°',
       steps: [
         '12時を0°として時計回りに測る：長針は1分6°、短針は1時間30°・1分0.5°進む。',
         '・短針：4×30° + 20×0.5° = 120° + 10° = 130°',
@@ -260,7 +260,7 @@ export const scoaQuestionsExtra = [
     options: ['2', '3', '4', '7', '9'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 4 です。',
+      summary: '正解は (C) 4',
       steps: [
         '右上(6)・中央(5)・左下の斜め1列の和が15になる。',
         '左下 ＝ 15 − 6 − 5 = 4。',
@@ -288,7 +288,7 @@ export const scoaQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: ['ド・モルガンの法則より「not (A かつ B) ⇔ (not A) または (not B)」。よって (B)。'],
       tip: '「かつ」の否定は「または」、「または」の否定は「かつ」にひっくり返る',
     },
@@ -306,7 +306,7 @@ export const scoaQuestionsExtra = [
     options: ['19本', '20本', '21本', '22本', '24本'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 20本 です。',
+      summary: '正解は (B) 20本',
       steps: ['池の周囲のように輪になったコースでは「木の本数 ＝ 間の数」なので 120 ÷ 6 = 20本。'],
       tip: '「直線の両端あり＝＋1」「輪っか（池）＝そのまま」「直線の両端なし＝−1」の3パターンを区別する',
     },
@@ -326,7 +326,7 @@ export const scoaQuestionsExtra = [
     options: ['損益計算書（P/L）', '貸借対照表（B/S）', 'キャッシュ・フロー計算書', '株主資本等変動計算書', '有価証券報告書'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 貸借対照表（B/S） です。',
+      summary: '正解は (B) 貸借対照表（B/S）',
       steps: ['貸借対照表（B/S）＝一定時点の財政状態（資産＝負債＋純資産）。損益計算書（P/L）＝一定期間の経営成績（収益・費用・利益）。'],
       tip: '「一定時点のストック＝B/S」「一定期間のフロー＝P/L」と対比で覚える',
     },
@@ -344,7 +344,7 @@ export const scoaQuestionsExtra = [
     options: ['白血球', '赤血球', '血小板', '血しょう', 'リンパ球'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 赤血球 です。',
+      summary: '正解は (B) 赤血球',
       steps: ['赤血球＝酸素運搬（ヘモグロビン）、白血球＝免疫・病原体排除、血小板＝止血・血液凝固、血しょう＝養分や二酸化炭素・老廃物の運搬。'],
       tip: '4大血液成分の役割はSCOA常識（理科）の超頻出領域',
     },
@@ -362,7 +362,7 @@ export const scoaQuestionsExtra = [
     options: ['五箇条の御誓文', '大日本帝国憲法', '日本国憲法', '十七条憲法', '教育勅語'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 大日本帝国憲法 です。',
+      summary: '正解は (B) 大日本帝国憲法',
       steps: ['1889年2月11日に大日本帝国憲法（明治憲法）が発布され、1890年に第1回帝国議会が開設された。'],
       tip: '明治の重要年号：1885年 内閣制度、1889年 大日本帝国憲法発布、1890年 帝国議会開設。',
     },
@@ -386,7 +386,7 @@ export const scoaQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: ['北半球では、低気圧は「反時計回りに中心へ吹き込み（上昇気流）」、高気圧は「時計回りに中心から吹き出す（下降気流）」。'],
       tip: '右手の親指を上（上昇気流＝低気圧）に立てたとき、残り4本指が巻く向き＝反時計回り、と覚える',
     },
@@ -410,7 +410,7 @@ export const scoaQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: ['1944年のブレトン・ウッズ協定により、為替安定を担うIMFと戦後復興・開発融資を担うIBRD（世界銀行）が設立された。'],
       tip: 'ブレトン・ウッズ＝IMF＋世界銀行（金・ドル本位制）は一般常識の定番セット',
     },
@@ -430,7 +430,7 @@ export const scoaQuestionsExtra = [
     options: ['have', 'had', 'will have', 'have had', 'am having'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) had です。',
+      summary: '正解は (B) had',
       steps: ['帰結節が would visit（助動詞の過去形＋原形）なので、現在の事実に反する仮定法過去。if節は過去形 had を使う。'],
       tip: '主節に would / could + 動詞原形 を見たら if節は過去形（be動詞はwere）を選ぶ',
     },
@@ -448,7 +448,7 @@ export const scoaQuestionsExtra = [
     options: ['lives', 'lived', 'has lived', 'will live', 'is living'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) has lived です。',
+      summary: '正解は (C) has lived',
       steps: ['「since＋過去の時点（2020年の卒業以来ずっと）」があるため、過去から現在までの継続を表す現在完了形 has lived を選ぶ。'],
       tip: 'since＋過去節／過去時点 を見たら現在完了形（have/has + 過去分詞）を候補にする',
     },
@@ -466,7 +466,7 @@ export const scoaQuestionsExtra = [
     options: ['very', 'many', 'much', 'so', 'too'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) much です。',
+      summary: '正解は (C) much',
       steps: ['比較級（lighter）を「ずっと・はるかに」と強調できるのは much / far / even / a lot など。very は原級のみ強調可。'],
       tip: '「very＋比較級」は文法誤り。比較級の前は much / far / even の定番語を選ぶ',
     },
@@ -484,7 +484,7 @@ export const scoaQuestionsExtra = [
     options: ['because', 'due to', 'although', 'unless', 'while'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) due to です。',
+      summary: '正解は (B) due to',
       steps: ['後ろが名詞句（a shortage of components）のため、接続詞 because ではなく「〜が原因で」を表す前置詞句 due to を選ぶ。'],
       tip: '「because + S + V」と「due to / because of + 名詞句」の区別は頻出',
     },
@@ -502,7 +502,7 @@ export const scoaQuestionsExtra = [
     options: ['send', 'to send', 'sending', 'sent', 'sends'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) send です。',
+      summary: '正解は (A) send',
       steps: ['使役動詞 have + 人（the assistant）+ 動詞の原形（send）で「人に〜させる／してもらう」。アシスタントが能動的に送るので原形 send を選ぶ。'],
       tip: 'have/make/let + 人 + 原形（能動）、have + 物 + 過去分詞（受動）の2型をセットで押さえる',
     },

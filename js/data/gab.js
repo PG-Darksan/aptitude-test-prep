@@ -87,7 +87,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（論理的に誤り） です。',
+      summary: '正解は B（論理的に誤り）',
       steps: [
         '第2段落に「数日間にわたる悪天候時の電力不足を単独で補うには、現時点のコスト水準では過剰な設備容量が必要となる」と明記されている。',
         'したがって「単独で経済的に補える」は本文と直接矛盾するため B。',
@@ -110,7 +110,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（論理的に正しい） です。',
+      summary: '正解は A（論理的に正しい）',
       steps: [
         '第1段落に「ミリ秒単位で充放電を切り替えられる応答速度の高さが評価され」とある。',
         'ミリ秒単位＝極めて短い時間であり、本文と論理的に一致するため A。',
@@ -133,7 +133,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: [
         '本文には「現時点のコスト水準」への言及はあるが、将来の具体的なコスト低下時期や下落幅については一切書かれていない。',
         'よって本文の情報だけからは真偽を判断できないため C。',
@@ -156,7 +156,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（論理的に正しい） です。',
+      summary: '正解は A（論理的に正しい）',
       steps: [
         '第2段落に「時間的な余裕のある旅行者の一部が平日へ移動する効果が確認された」とあり、設問文と論理的に一致する。',
       ],
@@ -178,7 +178,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: [
         '本文は「一部が平日へ移動する効果が確認された」と述べるのみで、すべての自治体で住民の不満が解消したか、交通渋滞が完全に消失したかについては確認・否定のどちらも記されていない。',
         '注意：本文が「解消されなかった」と明言していない場合、極端な記述でも矛盾（B）ではなく情報不足（C）となる。',
@@ -201,7 +201,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（論理的に誤り） です。',
+      summary: '正解は B（論理的に誤り）',
       steps: [
         '第2段落に「学校休暇や企業の連休に合わせてしか旅行できない世帯からは、繁忙期の値上げが家計負担を増やすとの批判も根強い」と明確な反証がある。',
         'したがって「批判は出ていない」は本文と直接矛盾するため B。',
@@ -224,7 +224,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（論理的に正しい） です。',
+      summary: '正解は A（論理的に正しい）',
       steps: [
         '第2段落後半に「学習の土台となる『失敗実験のデータ』は…蓄積されていないケースが多いため、データ整備体制の構築が導入企業の成否を分けている」とあり、正確に一致するため A。',
       ],
@@ -246,7 +246,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（論理的に誤り） です。',
+      summary: '正解は B（論理的に誤り）',
       steps: [
         '第1段落に「ひとつの候補物質を合成して特性を評価するだけでも数週間を要するため」と明記されている。',
         '「1日以内に完了」は明確に矛盾するため B。',
@@ -269,7 +269,7 @@ export const gabQuestions = [
     options: GAB_ABC,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: [
         '本文には「近年普及が進む」とあるだけで、国内化学メーカーの導入比率（8割以上か否か）や専任部門の設置状況は記されていない。',
         'よって C（判断できない）。',
@@ -300,7 +300,7 @@ export const gabQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 倉庫保管（15.0%） です。',
+      summary: '正解は (C) 倉庫保管（15.0%）',
       steps: [
         '各事業部の営業利益率を計算する：',
         '・宅配便：18 ÷ 240 = 7.5%',
@@ -325,7 +325,7 @@ export const gabQuestions = [
     options: ['10.5%', '11.0%', '11.5%', '11.9%', '12.5%'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 11.0% です。',
+      summary: '正解は (B) 11.0%',
       steps: [
         '全社売上高 ＝ 240 + 160 + 120 + 80 = 600億円。',
         '全社営業利益 ＝ 18 + 20 + 18 + 10 = 66億円。',
@@ -349,7 +349,7 @@ export const gabQuestions = [
     options: ['2.4億円', '2.8億円', '3.0億円', '3.2億円', '3.6億円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 3.0億円 です。',
+      summary: '正解は (C) 3.0億円',
       steps: [
         '営業利益率が一定なら、売上高が15%増えれば営業利益も同じく15%増加する。',
         '2025年度の国際物流の営業利益は20億円なので、増加額 ＝ 20 × 0.15 = 3.0億円。',
@@ -373,7 +373,7 @@ export const gabQuestions = [
     options: ['55.0%', '60.0%', '62.5%', '65.0%', '70.0%'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 65.0% です。',
+      summary: '正解は (D) 65.0%',
       steps: [
         '北山県：2021年＝40千円、2025年＝66千円。',
         '増加額 ＝ 66 − 40 = 26千円。',
@@ -403,7 +403,7 @@ export const gabQuestions = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 2024年→2025年（+20.0%） です。',
+      summary: '正解は (D) 2024年→2025年（+20.0%）',
       steps: [
         '各区間の前年比伸び率を計算：',
         '・21→22年：(44−40)÷40 = +10.0%',
@@ -429,7 +429,7 @@ export const gabQuestions = [
     options: ['150億円', '180億円', '210億円', '240億円', '300億円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 210億円 です。',
+      summary: '正解は (C) 210億円',
       steps: [
         '2025年の1人あたり消費額は北山県＝66千円（6.6万円）、南浜県＝60千円（6.0万円）。',
         '北山県の総額：6.6万円 × 150万人 = 990億万円…ではなく、万円×万人＝億円なので 6.6 × 150 = 990億円。',
@@ -454,7 +454,7 @@ export const gabQuestions = [
     options: ['1.5倍', '1.6倍', '1.8倍', '2.0倍', '2.2倍'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1.8倍 です。',
+      summary: '正解は (C) 1.8倍',
       steps: [
         '各部門の1人あたり年間売上高（1億円＝10,000万円）：',
         '・クラウド事業：15.0億円 ÷ 50人 = 3,000万円/人',
@@ -479,7 +479,7 @@ export const gabQuestions = [
     options: ['800万円', '820万円', '840万円', '860万円', '880万円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 840万円 です。',
+      summary: '正解は (C) 840万円',
       steps: [
         '全社合計の年間人件費＝16.8億円（＝168,000万円）、全社社員数＝200人。',
         '1人あたり人件費 ＝ 168,000万円 ÷ 200人 = 840万円。',
@@ -502,7 +502,7 @@ export const gabQuestions = [
     options: ['4.8億円', '5.4億円', '6.0億円', '6.4億円', '7.2億円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 6.0億円 です。',
+      summary: '正解は (C) 6.0億円',
       steps: [
         '人件費率32.0%となるときの目標年間売上高 X を求める：9.6 ÷ X = 0.32。',
         'X = 9.6 ÷ 0.32 = 30.0億円。',

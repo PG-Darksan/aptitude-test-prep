@@ -19,7 +19,7 @@ export const spiQuestionsExtra = [
     options: ['58点', '60点', '62点', '64点', '66点'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 62点 です。',
+      summary: '正解は (C) 62点',
       steps: [
         '5人の合計点 ＝ 74 × 5 = 370点。',
         '上位3人の合計点 ＝ 82 × 3 = 246点。',
@@ -42,7 +42,7 @@ export const spiQuestionsExtra = [
     options: ['40%', '50%', '55%', '60%', '65%'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 60% です。',
+      summary: '正解は (D) 60%',
       steps: [
         'A支店の人数を a、B支店の人数を b とおくと 0.40a + 0.65b = 0.50(a + b)。',
         '整理すると 0.15b = 0.10a → a : b = 3 : 2。',
@@ -65,7 +65,7 @@ export const spiQuestionsExtra = [
     options: ['1試合', '2試合', '3試合', '4試合', '5試合'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 3試合 です。',
+      summary: '正解は (C) 3試合',
       steps: [
         '1試合で両チームに入る勝ち点の和は、勝敗がつけば 3+0=3点、引き分けなら 1+1=2点。',
         '全6試合すべて勝敗がついたとすると総和は 6 × 3 = 18点。',
@@ -88,7 +88,7 @@ export const spiQuestionsExtra = [
     options: ['Aのみ', 'AまたはB', 'A、B、Cのいずれか', 'DまたはE', '全員の可能性がある'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) AまたはB です。',
+      summary: '正解は (B) AまたはB',
       steps: [
         '③より {D, E} の席は {1番, 4番} または {2番, 5番} の2パターンに限られる。',
         '・{D, E} = {1, 4} のとき：②より C は 5番に確定。残る {2, 3} に {A, B} が入る（①を満たす）。',
@@ -112,7 +112,7 @@ export const spiQuestionsExtra = [
     options: ['1と5', '2と5', '3と4', '3と5', '4と5'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 3と5 です。',
+      summary: '正解は (D) 3と5',
       steps: [
         'Bは「6」を持ち和が8なので、Bのカードは {2, 6} と確定する。',
         '残る {1, 3, 4, 5} から和が5になるAの組合せは {1, 4} のみ（{2, 3}は2を使用済みのため不可）。',
@@ -135,7 +135,7 @@ export const spiQuestionsExtra = [
     options: ['60', '70', '75', '80', '90'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 75 です。',
+      summary: '正解は (C) 75',
       steps: [
         '5で割って3余る正の整数を書き出す：3, 8, 13, 18, 23...。このうち3で割って2余る最小の数は 8。',
         '3と5の最小公倍数15ごとに条件を満たす：8, 23, 38, 53, 68, 83, 98。',
@@ -158,7 +158,7 @@ export const spiQuestionsExtra = [
     options: ['27/64', '33/64', '37/64', '45/64', '3/4'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 37/64 です。',
+      summary: '正解は (C) 37/64',
       steps: [
         '1回外れる確率は 1 − 1/4 = 3/4。',
         '3回とも外れる確率 ＝ (3/4)³ = 27/64。',
@@ -181,7 +181,7 @@ export const spiQuestionsExtra = [
     options: ['1/5', '7/30', '3/10', '7/25', '21/100'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 7/30 です。',
+      summary: '正解は (B) 7/30',
       steps: [
         'Aがはずれを引く確率：7/10。',
         'その後、残り9本中に当たりが3本残っているのでBが当たる確率：3/9 = 1/3。',
@@ -204,7 +204,7 @@ export const spiQuestionsExtra = [
     options: ['12通り', '24通り', '48通り', '72通り', '120通り'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 24通り です。',
+      summary: '正解は (B) 24通り',
       steps: [
         '円順列の回転対称性を消すため、父を12時の席に固定する（1通り）。',
         '母は真向かい（6時の席）に自動的に固定される（1通り）。',
@@ -227,7 +227,7 @@ export const spiQuestionsExtra = [
     options: ['35通り', '40通り', '44通り', '59通り', '60通り'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 44通り です。',
+      summary: '正解は (C) 44通り',
       steps: [
         '50円玉2枚＝100円玉1枚のため、100円3枚＋50円2枚は重複を含み「50円玉8枚分（0円〜400円の50円刻み9通り）」に両替できる。',
         '10円玉4枚（0〜40円の5通り）とは重複しないため、全体は 9 × 5 − 1（0円分）＝ 44通り。',
@@ -249,7 +249,7 @@ export const spiQuestionsExtra = [
     options: ['23秒', '25秒', '28秒', '30秒', '35秒'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 30秒 です。',
+      summary: '正解は (D) 30秒',
       steps: [
         '時速72kmを秒速に換算：72,000m ÷ 3,600秒 = 20m/秒。',
         '通過に必要な移動距離 ＝ 鉄橋の長さ ＋ 列車の長さ ＝ 460 + 140 = 600m。',
@@ -272,7 +272,7 @@ export const spiQuestionsExtra = [
     options: ['3.5時間', '4.0時間', '4.5時間', '4.8時間', '5.0時間'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 4.0時間 です。',
+      summary: '正解は (B) 4.0時間',
       steps: [
         '下りの速さ ＝ 48 ÷ 3 = 16km/時。',
         '川の流速 ＝ 下り16 − 静水14 = 2km/時。',
@@ -295,7 +295,7 @@ export const spiQuestionsExtra = [
     options: ['5,600円', '6,200円', '6,600円', '7,000円', '7,600円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 6,600円 です。',
+      summary: '正解は (C) 6,600円',
       steps: [
         '総仕入額 ＝ 200 × 100 = 20,000円（破損分も含めて原価は発生している）。',
         '総売上額 ＝ 280 × 95 = 26,600円。',
@@ -318,7 +318,7 @@ export const spiQuestionsExtra = [
     options: ['1/4', '3/10', '1/3', '7/20', '2/5'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1/3 です。',
+      summary: '正解は (C) 1/3',
       steps: [
         '1回目支払い後の残額：1 − 1/6 = 5/6。',
         '2回目で残額の 3/5 を払うので、3回目に残るのはその 2/5。',
@@ -341,7 +341,7 @@ export const spiQuestionsExtra = [
     options: ['3人', '5人', '8人', '10人', '15人'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 5人 です。',
+      summary: '正解は (B) 5人',
       steps: [
         '包除原理により少なくとも1つ保有する人数を求める：',
         'A + B + C − (AB + BC + CA) + ABC ＝ 50 + 45 + 40 − (18 + 15 + 12) + 5 ＝ 135 − 45 + 5 = 95人。',
@@ -364,7 +364,7 @@ export const spiQuestionsExtra = [
     options: ['4年後', '5年後', '6年後', '8年後', '10年後'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 6年後 です。',
+      summary: '正解は (C) 6年後',
       steps: [
         'x年後とおくと 42 + x = 3(10 + x)。',
         '42 + x = 30 + 3x → 2x = 12 → x = 6年後（父48歳・子16歳）。',
@@ -386,7 +386,7 @@ export const spiQuestionsExtra = [
     options: ['3', '4', '5', '6', '7'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 5 です。',
+      summary: '正解は (C) 5',
       steps: [
         '出力25から逆の操作（P逆：1引いて3で割る／Q逆：2を掛ける）をたどる：',
         '・最後のPの前：(25 − 1) ÷ 3 = 8',
@@ -410,7 +410,7 @@ export const spiQuestionsExtra = [
     options: ['アとイ', 'アとウ', 'アとエ', 'イとウ', 'ウとエ'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) アとウ です。',
+      summary: '正解は (B) アとウ',
       steps: [
         'ア：総距離 4×3 = 12km が一定で、速さ×時間＝一定（12÷6 = 2時間）。',
         'ウ：総ページ数 4×15 = 60ページが一定で、1日量×日数＝一定（60÷6 = 10日）。',
@@ -441,7 +441,7 @@ export const spiQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 大豆 ： 豆腐 です。',
+      summary: '正解は (B) 大豆 ： 豆腐',
       steps: [
         '「小麦：パン」は【原料：加工食品（製品）】の関係。',
         '(B) 大豆を加工して豆腐を作る（原料：製品）で一致。(A) 産物：場所、(C) 製品：素材（逆順）、(E) 物質：性質。',
@@ -469,7 +469,7 @@ export const spiQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 簡潔 ： 冗長 です。',
+      summary: '正解は (B) 簡潔 ： 冗長',
       steps: [
         '「柔軟（やわらかい）：硬直（こわばる）」は反意（対義語）の関係。',
         '(B) 簡潔（短くまとまる）⇔ 冗長（長ったらしく無駄が多い）が唯一の対義語ペア。他はすべて類義語ペア。',
@@ -491,7 +491,7 @@ export const spiQuestionsExtra = [
     options: ['登山', '日没', '寒暖', '急流', '読書'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 日没 です。',
+      summary: '正解は (B) 日没',
       steps: [
         '日没＝「日が没する（沈む）」（主語＋述語）。',
         '登山＝山に登る（動詞＋目的語）、読書＝書を読む（動詞＋目的語）、寒暖＝寒いと暖かい（対義の並列）、急流＝急な流れ（修飾＋被修飾）。',
@@ -513,7 +513,7 @@ export const spiQuestionsExtra = [
     options: ['森林', '地震', '着席', '長靴', '前後'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 着席 です。',
+      summary: '正解は (C) 着席',
       steps: [
         '着席＝「席に着く」（動詞＋対象）。',
         '森林（類義並列）、地震（地が震える：主述）、長靴（長い靴：修飾）、前後（対義並列）。',
@@ -541,7 +541,7 @@ export const spiQuestionsExtra = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) です。',
+      summary: '正解は (D)',
       steps: [
         '例文の「予算と時間をかける」は【資源・手間・費用を費やす（投じる）】の意味。',
         '(D)「労力をかける」も同じ意味で一致。(A) 施錠する、(B) 吊るす、(C) ふりかける、(E) 話しかける。',
@@ -569,7 +569,7 @@ export const spiQuestionsExtra = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) ア：紛糾 ／ イ：決定 です。',
+      summary: '正解は (A) ア：紛糾 ／ イ：決定',
       steps: [
         '「予定していた結論には至らず」とあるため、議論がもつれてまとまらない「紛糾（ふんきゅう）」がアに入る。',
         'その結果として次週への持ち越しが「決定」された、で文意が通る。',
@@ -598,7 +598,7 @@ export const spiQuestionsExtra = [
     options: ['つまり', 'したがって', '一方で', 'たとえば', 'なぜなら'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 一方で です。',
+      summary: '正解は (C) 一方で',
       steps: [
         '第1段落は電子化の「圧倒的な利便性（利点）」、第2段落は長期保存における「脆弱性（課題）」を対比して述べている。',
         'したがって対比・逆接の接続語「一方で」が最も適切。',
@@ -633,7 +633,7 @@ export const spiQuestionsExtra = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '第2段落に「記録媒体そのものの寿命…ファイル形式や読み取り機器が世代交代で使えなくなれば…解読できなくなる」と明記されており (C) と一致。',
         '(A)(B)(D)(E) はいずれも本文の記述と矛盾している。',
@@ -657,7 +657,7 @@ export const spiQuestionsExtra = [
     options: ['rare', 'abundant', 'fragile', 'urgent', 'temporary'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) abundant です。',
+      summary: '正解は (B) abundant',
       steps: [
         'scarce ＝「乏しい、不足している」。',
         'abundant ＝「豊富な、あり余るほどの」が反意語。rare（まれな）は類義語なので注意。',
@@ -679,7 +679,7 @@ export const spiQuestionsExtra = [
     options: ['tariff', 'subsidy', 'dividend', 'mortgage', 'penalty'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) subsidy です。',
+      summary: '正解は (B) subsidy',
       steps: [
         'subsidy ＝ 補助金・助成金。',
         'tariff（関税）、dividend（配当金）、mortgage（住宅ローン・抵当）、penalty（罰則・違約金）。',
@@ -701,7 +701,7 @@ export const spiQuestionsExtra = [
     options: ['submit', 'submitting', 'submitted', 'to submit', 'submits'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) submitted です。',
+      summary: '正解は (C) submitted',
       steps: [
         '文の本動詞は will be reviewed。All feedback forms を修飾する「金曜以降に提出された（受動）」なので過去分詞 submitted を選ぶ。',
       ],
@@ -734,7 +734,7 @@ export const spiQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '第2段落に「急な出張の例外は、出発前に部門長（department manager）の書面承認が必要」とある。',
         'したがって (B) が本文と一致。',

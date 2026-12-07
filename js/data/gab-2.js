@@ -101,7 +101,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（正しい） です。',
+      summary: '正解は A（正しい）',
       steps: ['第1段落に「時速数万キロメートルで周回する破片は、わずか数センチメートルでも稼働中の衛星を破壊し得る」とあるため A。'],
       tip: '本文中の具体的な条件（「数センチメートル」「時速数万キロ」）の一致を確認',
     },
@@ -120,7 +120,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（誤り） です。',
+      summary: '正解は B（誤り）',
       steps: ['第2段落に「国際合意が未整備であり、現状では公的機関からの実証委託費に依存する事業モデルが大半を占める」と明記されており矛盾するため B。'],
       tip: '本文の「未整備」「公的機関に依存」という現状記述と正反対の設問は B',
     },
@@ -139,7 +139,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: ['本文には捕獲衛星と通信衛星の費用比較に関する記述が一切ないため C。'],
       tip: 'コスト比較など本文に根拠のない観点が持ち出されたら C',
     },
@@ -158,7 +158,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（正しい） です。',
+      summary: '正解は A（正しい）',
       steps: ['第2段落第1文の内容と完全に一致しているため A。'],
       tip: '複数の要素（配信＋検証）が両方とも本文に含まれているか確認',
     },
@@ -177,7 +177,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（誤り） です。',
+      summary: '正解は B（誤り）',
       steps: ['第2段落後半に「過度な広告を表示すると、顧客の購買体験が損なわれて離脱を招く恐れがある」と逆の因果が明記されているため B。'],
       tip: '因果関係の向きが反転している設問は典型的な B',
     },
@@ -196,7 +196,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: ['本文はサイネージとアプリを例示しているが、両者の効果比較やクリック率には触れていないため C。'],
       tip: '2つの並列例に数値比較を持ち込む典型的な C パターン',
     },
@@ -215,7 +215,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（誤り） です。',
+      summary: '正解は B（誤り）',
       steps: ['第2段落に「高エネルギー中性子の照射に長期間耐えられる炉壁材料の開発は依然として高い壁となっている」と明記されており矛盾するため B。'],
       tip: '「進歩した要素（超電導磁石）」と「未解決の要素（炉壁材料）」をすり替えるB問題に注意',
     },
@@ -234,7 +234,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（正しい） です。',
+      summary: '正解は A（正しい）',
       steps: ['第1段落第1文の記述と完全に一致しているため A。'],
       tip: '事実記述の忠実な再表現は A',
     },
@@ -253,7 +253,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: ['スタートアップへの投資活発化は記されているが、最初に商用運転を達成する主体については言及がないため C。'],
       tip: '将来誰が最初になるかという未確定の予測は、本文に書いていない限り C',
     },
@@ -272,7 +272,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 0,
     explanation: {
-      summary: '正解は A（正しい） です。',
+      summary: '正解は A（正しい）',
       steps: ['第1段落第2文「早期解約が増えると、売上が伸びているように見えても赤字が拡大する危険をはらむ」と論理的に一致するため A。'],
       tip: '「売上が伸びているように見えても」＝「売上拡大と並行して」の言い換えを捉える',
     },
@@ -291,7 +291,7 @@ export const gabQuestionsExtra = [
     options: GAB_ABC,
     answer: 1,
     explanation: {
-      summary: '正解は B（誤り） です。',
+      summary: '正解は B（誤り）',
       steps: ['第1段落第1文に「売り切り型に比べて業績の予測精度が高いとされる」とあるため直接矛盾し B。'],
       tip: '「予測精度が高い」⇔「予測が極めて困難」の明確な対立を押さえる',
     },
@@ -318,7 +318,7 @@ export const gabQuestionsExtra = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 都市D（60.0%） です。',
+      summary: '正解は (D) 都市D（60.0%）',
       steps: [
         '都市Dのみバス(90)が鉄道(60)を上回っているため一目で最高とわかる。',
         '都市Dのバス割合 ＝ 90 ÷ (60 + 90) = 90 ÷ 150 = 60.0%。',
@@ -340,7 +340,7 @@ export const gabQuestionsExtra = [
     options: ['150百万人', '160百万人', '170百万人', '180百万人', '190百万人'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 170百万人 です。',
+      summary: '正解は (C) 170百万人',
       steps: [
         '鉄道合計 ＝ 180 + 120 + 100 + 60 = 460百万人。',
         'バス合計 ＝ 60 + 80 + 60 + 90 = 290百万人。',
@@ -364,7 +364,7 @@ export const gabQuestionsExtra = [
     options: ['214百万人', '218百万人', '222百万人', '226百万人', '230百万人'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 222百万人 です。',
+      summary: '正解は (C) 222百万人',
       steps: [
         '鉄道：120 × 1.25 = 150百万人。',
         'バス：80 × 0.90 = 72百万人。',
@@ -387,7 +387,7 @@ export const gabQuestionsExtra = [
     options: ['1.20倍', '1.25倍', '1.28倍', '1.30倍', '1.33倍'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 1.25倍 です。',
+      summary: '正解は (B) 1.25倍',
       steps: ['A社：Q1＝32%、Q4＝40%。', '倍率 ＝ 40 ÷ 32 = 5 ÷ 4 = 1.25倍。'],
       tip: '「何ポイント増えたか（+8ポイント）」と「何倍か（1.25倍）」を混同しないよう設問末尾を確認',
     },
@@ -413,7 +413,7 @@ export const gabQuestionsExtra = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) B社が2.8億円多い です。',
+      summary: '正解は (D) B社が2.8億円多い',
       steps: [
         'Q3の粗利率：A社＝38%、B社＝36%。',
         'A社粗利益 ＝ 40 × 0.38 = 15.2億円。',
@@ -438,7 +438,7 @@ export const gabQuestionsExtra = [
     options: ['1.10倍', '1.12倍', '1.14倍', '1.17倍', '1.20倍'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1.14倍 です。',
+      summary: '正解は (C) 1.14倍',
       steps: [
         'Q4の粗利率はA社＝40%、B社＝35%。',
         '粗利益が同額なので 0.40 × (A社売上) = 0.35 × (B社売上)。',
@@ -461,7 +461,7 @@ export const gabQuestionsExtra = [
     options: ['+140億ドル', '+160億ドル', '+180億ドル', '+200億ドル', '+220億ドル'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) +180億ドル です。',
+      summary: '正解は (C) +180億ドル',
       steps: [
         '地域別の貿易収支：北米 +120、欧州 −60、東アジア +90、東南アジア +30。',
         '合計 ＝ 120 − 60 + 90 + 30 = +180億ドル（検算：輸出計1,750 − 輸入計1,570 = +180）。',
@@ -489,7 +489,7 @@ export const gabQuestionsExtra = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 北米（+80億ドル） です。',
+      summary: '正解は (A) 北米（+80億ドル）',
       steps: [
         '各地域の前年輸出額 ＝ 当年輸出額 ÷ (1 + 前年比) で逆算する：',
         '・北米：480 ÷ 1.20 = 400億ドル → 増加額 +80億ドル（最大）',
@@ -514,7 +514,7 @@ export const gabQuestionsExtra = [
     options: ['1.20兆円', '1.35兆円', '1.45兆円', '1.50兆円', '1.65兆円'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 1.35兆円 です。',
+      summary: '正解は (B) 1.35兆円',
       steps: [
         '東アジアの貿易黒字 ＝ 630 − 540 = 90億ドル。',
         '円換算 ＝ 90億 × 150円 = 13,500億円 = 1.35兆円。',
@@ -536,7 +536,7 @@ export const gabQuestionsExtra = [
     options: ['1.83%', '1.90%', '1.94%', '2.00%', '2.05%'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1.94% です。',
+      summary: '正解は (C) 1.94%',
       steps: [
         '各工場の実生産台数（能力×稼働率）と不良台数を求める：',
         '・第1工場：50,000×0.8 = 40,000台 → 不良 40,000×0.02 = 800台',
@@ -562,7 +562,7 @@ export const gabQuestionsExtra = [
     options: ['300台', '320台', '360台', '400台', '450台'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 360台 です。',
+      summary: '正解は (C) 360台',
       steps: [
         '第2工場の実生産台数 ＝ 40,000 × 0.90 = 36,000台。',
         '不良率が 1.0ポイント改善した分の良品増 ＝ 36,000 × 0.01 = 360台。',

@@ -23,7 +23,7 @@ export const tamatebakoQuestions = [
     options: ['9', '11', '12', '13', '15'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 12 です。',
+      summary: '正解は (C) 12',
       steps: [
         '両辺に18を足す：□ × 6 = 54 + 18 = 72',
         '両辺を6で割る：□ = 72 ÷ 6 = 12',
@@ -44,7 +44,7 @@ export const tamatebakoQuestions = [
     options: ['6', '8', '9', '12', '16'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 9 です。',
+      summary: '正解は (C) 9',
       steps: [
         '13を右辺へ移項する：144 ÷ □ = 29 − 13 = 16',
         '□ = 144 ÷ 16 = 9',
@@ -65,7 +65,7 @@ export const tamatebakoQuestions = [
     options: ['2.8', '3.0', '3.2', '3.4', '3.6'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 3.2 です。',
+      summary: '正解は (C) 3.2',
       steps: [
         '両辺を2.5で割る：□ + 1.6 = 12 ÷ 2.5 = 4.8',
         '1.6を引く：□ = 4.8 − 1.6 = 3.2',
@@ -86,7 +86,7 @@ export const tamatebakoQuestions = [
     options: ['1.0', '1.25', '1.5', '1.75', '2.0'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1.5 です。',
+      summary: '正解は (C) 1.5',
       steps: [
         '1/2 (= 4/8) を右辺へ移項： (3/4) × □ = 5/8 + 4/8 = 9/8',
         '両辺に 4/3 を掛ける： □ = (9/8) × (4/3) = 3/2 = 1.5',
@@ -107,7 +107,7 @@ export const tamatebakoQuestions = [
     options: ['7', '10', '12', '14', '17'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 12 です。',
+      summary: '正解は (C) 12',
       steps: [
         '括弧ごと1つの塊とみなす：□ − 5 = 84 ÷ 12 = 7',
         '5を足す：□ = 7 + 5 = 12',
@@ -128,7 +128,7 @@ export const tamatebakoQuestions = [
     options: ['3.2', '3.6', '4.0', '4.2', '4.5'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 4.0 です。',
+      summary: '正解は (C) 4.0',
       steps: [
         '左辺を計算：2.4 × 1.5 = 3.6',
         '□ = 3.6 ÷ 0.9 = 4.0',
@@ -169,7 +169,7 @@ export const tamatebakoQuestions = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 千葉店（9.0万円/㎡） です。',
+      summary: '正解は (D) 千葉店（9.0万円/㎡）',
       steps: [
         '各店舗の「月間売上高 ÷ 売場面積」を計算する：',
         '・新宿店：640 ÷ 80 = 8.0万円/㎡',
@@ -205,7 +205,7 @@ export const tamatebakoQuestions = [
     options: ['100円', '120円', '150円', '180円', '200円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 150円 です。',
+      summary: '正解は (C) 150円',
       steps: [
         '単位を「円」に揃えて計算する（1万円 = 10,000円）：',
         '・新宿店：6,400,000 ÷ 8,000 = 800円',
@@ -243,7 +243,7 @@ export const tamatebakoQuestions = [
     options: ['2.0ポイント', '2.5ポイント', '3.0ポイント', '3.5ポイント', '4.0ポイント'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 3.0ポイント です。',
+      summary: '正解は (C) 3.0ポイント',
       steps: [
         '2023年の冷凍食品の構成比：48.0 ÷ 200.0 = 0.24 → 24.0%',
         '2025年の冷凍食品の構成比：62.1 ÷ 230.0 = 0.27 → 27.0%',
@@ -284,7 +284,7 @@ export const tamatebakoQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 冷凍食品（+15.0%） です。',
+      summary: '正解は (A) 冷凍食品（+15.0%）',
       steps: [
         '各カテゴリーの「(2025年 − 2024年) ÷ 2024年」を計算する：',
         '・冷凍食品：(62.1 − 54.0) ÷ 54.0 = 8.1 ÷ 54.0 = +15.0%',
@@ -319,7 +319,7 @@ export const tamatebakoQuestions = [
     options: ['648万kWh', '780万kWh', '792万kWh', '800万kWh', '810万kWh'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 800万kWh です。',
+      summary: '正解は (D) 800万kWh',
       steps: [
         '2025年の風力発電量720万kWhは、2024年から10.0%減少（＝0.90倍）した結果である。',
         'したがって、2024年 × 0.90 = 720。',
@@ -353,7 +353,7 @@ export const tamatebakoQuestions = [
     options: ['1,518万kWh', '1,560万kWh', '1,587万kWh', '1,610万kWh', '1,656万kWh'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1,587万kWh です。',
+      summary: '正解は (C) 1,587万kWh',
       steps: [
         '2025年の太陽光発電量は 1,380万kWh。',
         '15.0%増加なので 1.15倍する：1,380 × 1.15 = 1,587万kWh。',
@@ -385,7 +385,7 @@ export const tamatebakoQuestions = [
     options: ['32.5%', '34.8%', '36.4%', '38.2%', '39.0%'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 36.4% です。',
+      summary: '正解は (C) 36.4%',
       steps: [
         '各拠点を円換算する（万 × 円 = 万円 → 10,000万円 = 1億円）：',
         '・米国：400 × 150 = 60,000万円（6.0億円）',
@@ -423,7 +423,7 @@ export const tamatebakoQuestions = [
     options: ['200', '210', '220', '230', '240'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 220 です。',
+      summary: '正解は (C) 220',
       steps: [
         '第2四半期の列（縦）の合計が480であることに着目する。',
         '【 ？ 】 = 480 − 150 − 110 = 220。',
@@ -456,7 +456,7 @@ export const tamatebakoQuestions = [
     options: ['480', '540', '600', '640', '720'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 600 です。',
+      summary: '正解は (C) 600',
       steps: [
         '月曜〜水曜で「総処理件数 ÷ (稼働時間 × 人数)」を確認する：',
         '・月曜：240 ÷ (4×2) = 30件/人・時',
@@ -486,7 +486,7 @@ export const tamatebakoQuestions = [
     options: ['1,020', '1,050', '1,080', '1,100', '1,125'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 1,080 です。',
+      summary: '正解は (C) 1,080',
       steps: [
         '2021年→2022年の倍率：750 ÷ 625 = 1.2（+20%）。',
         '2022年→2023年の倍率：900 ÷ 750 = 1.2（+20%）。',
@@ -520,7 +520,7 @@ export const tamatebakoQuestions = [
     options: ['240', '255', '270', '285', '290'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 270 です。',
+      summary: '正解は (C) 270',
       steps: [
         '中部（300トン = 25.0%）から全体量を求めるのが最も速い：300 ÷ 0.25 = 1,200トン。',
         '検算：東日本 1,200 × 0.375 = 450トン、九州 1,200 × 0.15 = 180トンで一致。',
@@ -553,7 +553,7 @@ export const tamatebakoQuestions = [
     options: ['320', '340', '360', '380', '400'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 360 です。',
+      summary: '正解は (C) 360',
       steps: [
         '月間売上90万円 ＝ 900,000円。',
         '契約数 ＝ 900,000 ÷ 2,500 ＝ 360件。',
@@ -585,7 +585,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS,
     answer: 0,
     explanation: {
-      summary: '正解は A：本文から論理的に正しいと言える です。',
+      summary: '正解は A：本文から論理的に正しいと言える',
       steps: [
         '第2段落に「成果を上げている組織では、チャットツール上の応答目安時間を共有したり…非同期コミュニケーションを補う運用ルールを整備している」と明記されている。',
         '設問文はこの記述を忠実に言い換えた内容なので、論理的に正しい（A）。',
@@ -615,7 +615,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS,
     answer: 2,
     explanation: {
-      summary: '正解は C：本文の情報だけでは判断できない です。',
+      summary: '正解は C：本文の情報だけでは判断できない',
       steps: [
         '本文では「通勤ラッシュ回避」「育児・介護との両立支援」「連絡の取りにくさ」には触れているが、残業時間の増減については一切言及されていない。',
         '一見もっともらしく感じても、本文に根拠がない事柄は必ず C（判断できない）を選ぶ。',
@@ -645,7 +645,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS,
     answer: 1,
     explanation: {
-      summary: '正解は B：本文から論理的に誤りと言える です。',
+      summary: '正解は B：本文から論理的に誤りと言える',
       steps: [
         '第1段落に「一定の時間帯に出社を義務づける『コアタイム』を撤廃し、始業・終業時刻を従業員の裁量に委ねる」と明確に記されている。',
         '設問文は本文の定義と真っ向から矛盾するため、論理的に誤り（B）。',
@@ -675,7 +675,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS,
     answer: 1,
     explanation: {
-      summary: '正解は B：本文から論理的に誤りと言える です。',
+      summary: '正解は B：本文から論理的に誤りと言える',
       steps: [
         '第2段落に「穀物や根菜のように…作物は採算が合いにくく、現時点ではレタスなどの葉物類が中心にとどまっている」とある。',
         'したがって「穀物類も商業的に広く生産され高い採算性を上げている」という記述は本文と矛盾するため B。',
@@ -705,7 +705,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS,
     answer: 2,
     explanation: {
-      summary: '正解は C：本文の情報だけでは判断できない です。',
+      summary: '正解は C：本文の情報だけでは判断できない',
       steps: [
         '本文には「安定した品質」「洗浄の手間が少ない」「農薬を抑えやすい」ことは書かれているが、栄養価やビタミン含有量の比較については触れられていない。',
         'したがって本文の情報のみからは真偽を確定できず、C が正解。',
@@ -737,7 +737,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS_EN,
     answer: 0,
     explanation: {
-      summary: '正解は A (TRUE) です。',
+      summary: '正解は A (TRUE)',
       steps: [
         '本文に "couriers can complete orders by electric bicycle rather than large vans" と明記されている。',
         '設問文はこの事実と一致しているため A（TRUE）。',
@@ -767,7 +767,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS_EN,
     answer: 1,
     explanation: {
-      summary: '正解は B (FALSE) です。',
+      summary: '正解は B (FALSE)',
       steps: [
         '最終文に "bulky seasonal products are still dispatched from larger suburban depots"（かさばる季節商品は依然として郊外の大型拠点から出荷されている）とある。',
         '「郊外拠点をすべて閉鎖した」という設問文は本文と直接矛盾するため B（FALSE）。',
@@ -797,7 +797,7 @@ export const tamatebakoQuestions = [
     options: ABC_OPTIONS_EN,
     answer: 2,
     explanation: {
-      summary: '正解は C (CANNOT SAY) です。',
+      summary: '正解は C (CANNOT SAY)',
       steps: [
         '本文では配達時間短縮や賃料・在庫回転率について述べているが、顧客が追加料金を支払う意思があるかどうかは全く言及されていない。',
         'よって本文だけからは判断できない C（CANNOT SAY）が正解。',

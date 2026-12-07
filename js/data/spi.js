@@ -20,7 +20,7 @@ export const spiQuestions = [
     options: ['120円', '168円', '192円', '240円', '360円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 192円 です。',
+      summary: '正解は (C) 192円',
       steps: [
         '定価を求める：2,400 × (1 + 0.35) = 2,400 × 1.35 = 3,240円',
         '20%引きの売価を求める：3,240 × (1 - 0.20) = 3,240 × 0.8 = 2,592円',
@@ -43,7 +43,7 @@ export const spiQuestions = [
     options: ['30%', '34%', '35%', '40%', '45%'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 40% です。',
+      summary: '正解は (D) 40%',
       steps: [
         '原価を100とおくと、19%の利益が出たときの売価は 119 となる。',
         '売価は定価の15%引き（＝定価の0.85倍）なので、定価 × 0.85 = 119。',
@@ -67,7 +67,7 @@ export const spiQuestions = [
     options: ['10分後', '12分後', '15分後', '18分後', '20分後'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 12分後 です。',
+      summary: '正解は (B) 12分後',
       steps: [
         '反対方向へ進むので、1分あたりに2人が縮める距離（速さの和）は 90 + 60 = 150m/分。',
         '出会うまでに2人の移動距離の合計が1周分（1,800m）になればよい。',
@@ -90,7 +90,7 @@ export const spiQuestions = [
     options: ['4.5km/時', '4.8km/時', '5.0km/時', '5.2km/時', '5.4km/時'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 4.8km/時 です。',
+      summary: '正解は (B) 4.8km/時',
       steps: [
         '単純平均の (4+6)÷2 = 5.0 ではない点に注意（行きの方が時間が長いため）。',
         '片道の距離を4と6の最小公倍数である12kmと仮定する。',
@@ -114,7 +114,7 @@ export const spiQuestions = [
     options: ['7時間', '7.5時間', '8時間', '8.5時間', '9時間'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8時間 です。',
+      summary: '正解は (C) 8時間',
       steps: [
         '全体の仕事量を10と15の最小公倍数「30」とおく。',
         '1時間あたりの仕事量：A = 30÷10 = 3、B = 30÷15 = 2。',
@@ -139,7 +139,7 @@ export const spiQuestions = [
     options: ['30分', '32分', '35分', '36分', '38分'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 36分 です。',
+      summary: '正解は (D) 36分',
       steps: [
         '1台が1分間に行う仕事量を1とすると、全体の仕事量は 6台 × 40分 = 240。',
         '最初の10分間に6台で行った仕事量は 6 × 10 = 60。',
@@ -163,7 +163,7 @@ export const spiQuestions = [
     options: ['11人', '13人', '15人', '17人', '19人'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 15人 です。',
+      summary: '正解は (C) 15人',
       steps: [
         '少なくとも一方のコースを選択した人数：80 - 12 = 68人。',
         '英語(48人)とデータ分析(35人)の延べ人数：48 + 35 = 83人。',
@@ -186,7 +186,7 @@ export const spiQuestions = [
     options: ['8%', '10%', '12%', '14%', '16%'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 12% です。',
+      summary: '正解は (C) 12%',
       steps: [
         '電車か自転車の少なくとも一方を利用する割合：100% - 16% = 84%。',
         '両方の割合 = 72% + 24% - 84% = 12%。',
@@ -208,7 +208,7 @@ export const spiQuestions = [
     options: ['24通り', '28通り', '30通り', '31通り', '34通り'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 30通り です。',
+      summary: '正解は (C) 30通り',
       steps: [
         '7人から3人を選ぶ全通り：₇C₃ = (7×6×5) ÷ (3×2×1) = 35通り。',
         '条件を満たさない（偏る）ケースを引く（余事象）：',
@@ -233,7 +233,7 @@ export const spiQuestions = [
     options: ['3/14', '5/14', '11/28', '13/28', '15/28'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 13/28 です。',
+      summary: '正解は (D) 13/28',
       steps: [
         '8個から2個を同時に取り出す全通り：₈C₂ = (8×7) ÷ 2 = 28通り。',
         '白玉2個を取り出す通り数：₅C₂ = (5×4) ÷ 2 = 10通り。',
@@ -257,7 +257,7 @@ export const spiQuestions = [
     options: ['7.5%', '8.0%', '8.5%', '9.0%', '9.5%'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 8.0% です。',
+      summary: '正解は (B) 8.0%',
       steps: [
         '6%の食塩水200gに含まれる食塩：200 × 0.06 = 12g。',
         '12%の食塩水100gに含まれる食塩：100 × 0.12 = 12g。',
@@ -281,7 +281,7 @@ export const spiQuestions = [
     options: ['16人以上', '17人以上', '18人以上', '19人以上', '20人以上'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 18人以上 です。',
+      summary: '正解は (C) 18人以上',
       steps: [
         '20人分の団体料金 = 800 × 20 × (1 - 0.15) = 16,000 × 0.85 = 13,600円。',
         '通常料金で13,600円を上回る人数 n を求める：800n > 13,600。',
@@ -305,7 +305,7 @@ export const spiQuestions = [
     options: ['P', 'Q', 'R', 'S', 'T'],
     answer: 4,
     explanation: {
-      summary: '正解は (E) T です。',
+      summary: '正解は (E) T',
       steps: [
         'アより R > P > Q。ウより T > P。イより S > T。',
         'これらをつなぐと S > T > P > Q の4人の順序が確定する。',
@@ -329,7 +329,7 @@ export const spiQuestions = [
     options: ['6件', '7件', '8件', '9件', '10件'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8件 です。',
+      summary: '正解は (C) 8件',
       steps: [
         'CとDの件数を x（xは1以上の整数）とおくと、B = x + 1 となる。',
         '合計が18件なので、A + (x + 1) + x + x = 18 → A = 17 - 3x。',
@@ -354,7 +354,7 @@ export const spiQuestions = [
     options: ['アのみ', 'イのみ', 'アとイ', 'アとウ', 'イとウ'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) アのみ です。',
+      summary: '正解は (A) アのみ',
       steps: [
         'ア：前提1「駅前カフェ ⇒ Wi-Fiが使える」の対偶「Wi-Fiが使えない ⇒ 駅前カフェではない」にあたり、必ず真。',
         'イ：Wi-Fiが使える店の集合の中で、「駅前カフェ」と「24時間営業」が重ならない場合もあるため確実とは言えない。',
@@ -388,7 +388,7 @@ export const spiQuestions = [
     options: ['4.0ポイント', '5.0ポイント', '6.0ポイント', '6.5ポイント', '7.5ポイント'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 6.0ポイント です。',
+      summary: '正解は (C) 6.0ポイント',
       steps: [
         '各部署の保有率：企画 14/25 = 56.0%、開発 39/60 = 65.0%、営業 44/80 = 55.0%、総務 21/35 = 60.0%。',
         '最も高い部署は開発部の 65.0%。',
@@ -421,7 +421,7 @@ export const spiQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 穀物 ： 大麦 です。',
+      summary: '正解は (C) 穀物 ： 大麦',
       steps: [
         '「楽器：バイオリン」は【上位概念（分類）：下位概念（具体例）】の関係（バイオリンは楽器の一種）。',
         '(A) 弦はギターの一部（部分：全体）。',
@@ -452,7 +452,7 @@ export const spiQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 羅針盤 ： 方角 です。',
+      summary: '正解は (B) 羅針盤 ： 方角',
       steps: [
         '「温度計：気温」は【計測・観測する器具：測定対象】の関係（温度計は気温を測る道具）。',
         '(A) 原因と結果。(B) 羅針盤は方角を知る道具で一致。',
@@ -475,7 +475,7 @@ export const spiQuestions = [
     options: ['試行錯誤', '相互依存', '因果応報', '折衷案', '一蓮托生'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 相互依存 です。',
+      summary: '正解は (B) 相互依存',
       steps: [
         '「相互依存」は、複数の主体や要素が互いに支え合い依存し合う関係を指す。',
         '試行錯誤＝試みと失敗を繰り返して解決を探ること。折衷案＝双方の意見の中間をとった案。一蓮托生＝結果の良し悪しにかかわらず運命を共にすること。',
@@ -497,7 +497,7 @@ export const spiQuestions = [
     options: ['抜本的', '網羅的', '枝葉末節', '画竜点睛', '本末転倒'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 枝葉末節 です。',
+      summary: '正解は (C) 枝葉末節',
       steps: [
         '「枝葉末節（しようまっせつ）」は、幹ではない枝や葉・末端のように、本質的でない細かい部分を指す。',
         '「本末転倒」は大事なことと些細なことの順序を取り違えることで、設問の「細かい点にこだわる」とはニュアンスがやや異なる。',
@@ -526,7 +526,7 @@ export const spiQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 長時間のパソコン作業で肩がひどく凝った。 です。',
+      summary: '正解は (C) 長時間のパソコン作業で肩がひどく凝った。',
       steps: [
         '例文の「で」は【原因・理由】を表す（「豪雨が原因で遅れた」）。',
         '(A) 場所、(B) 材料・原料、(C) 原因・理由（一致）、(D) 手段、(E) 動作主体の範囲・人数。',
@@ -554,7 +554,7 @@ export const spiQuestions = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 国際競技大会で念願の優勝をおさめた。 です。',
+      summary: '正解は (D) 国際競技大会で念願の優勝をおさめた。',
       steps: [
         '例文の「成果をおさめる」は【良い結果・勝利などを手に入れる（収める）】という意味。',
         '(A) 納める（支払う）、(B) 収める（記録する）、(C) 治める／収める（静める）、(D) 収める（好結果を得る・一致）、(E) 納める（片付ける）。',
@@ -582,7 +582,7 @@ export const spiQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) ウ → エ → イ → ア です。',
+      summary: '正解は (A) ウ → エ → イ → ア',
       steps: [
         'ウは話題の前提となる一般論（体内時計と光の関係）なので冒頭に置く。',
         'エは「たとえば」でウの具体例（午前中のメリット）を述べる。',
@@ -612,7 +612,7 @@ export const spiQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) イ → エ → ア → ウ です。',
+      summary: '正解は (B) イ → エ → ア → ウ',
       steps: [
         'イで導入（即日配達サービスの普及）。',
         'エでその具体的な利点（時間節約・利便性）を説明。',
@@ -644,7 +644,7 @@ export const spiQuestions = [
     options: ['なぜなら', 'さらに', 'しかしながら', 'すなわち', 'それゆえ'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) さらに です。',
+      summary: '正解は (B) さらに',
       steps: [
         '第2段落では「環境負荷と保有コストを抑えられる」という利点が述べられている。',
         '第3段落では「単なる環境配慮にとどまらない」と受け、メーカー側の「継続的な収益基盤」という別の利点を付け加えている。',
@@ -681,7 +681,7 @@ export const spiQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '(A) 誤り：「物理的な低減は欠かせない」と明記されている。',
         '(B) 誤り：「単に無音を目指すのではなく」と否定されている。',
@@ -708,7 +708,7 @@ export const spiQuestions = [
     options: ['cancel', 'delay', 'confirm', 'approve', 'shorten'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) delay です。',
+      summary: '正解は (B) delay',
       steps: [
         'postpone ＝「〜を延期する、先延ばしにする」。',
         'delay ＝「〜を遅らせる、延期する」が最も近い。',
@@ -731,7 +731,7 @@ export const spiQuestions = [
     options: ['invoice', 'inventory', 'investment', 'incentive', 'inspection'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) inventory です。',
+      summary: '正解は (B) inventory',
       steps: [
         '英文の意味：「特に店舗や倉庫にある、すべての在庫品の詳細な一覧」。',
         'inventory＝在庫、棚卸し目録。',
@@ -754,7 +754,7 @@ export const spiQuestions = [
     options: ['Although', 'Because', 'Despite', 'Unless', 'While'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) Despite です。',
+      summary: '正解は (C) Despite',
       steps: [
         '文意：「大雪にもかかわらず、朝の列車はすべて定刻通りに運行した」。',
         '空欄の直後が名詞句（the heavy snowfall）なので、節（主語＋動詞）をとる接続詞 Although ではなく、前置詞 Despite を選ぶ。',
@@ -789,7 +789,7 @@ export const spiQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '本文に "The current gray badges will remain valid for the main entrance and cafeteria until May 31"（現在のグレーのバッジは5月31日まで正面玄関とカフェテリアで有効）とある。',
         'したがって (B)「5月末までカフェテリアの入室に引き続き使える」が正解。',

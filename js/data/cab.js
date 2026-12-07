@@ -97,7 +97,7 @@ export const cabQuestions = [
     options: ['644', '654', '656', '664', '674'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 654 です。',
+      summary: '正解は (B) 654',
       steps: [
         '一の位だけ先に確認：8 + 5 - 9 = 4 → 下1桁が4に絞れる。',
         '365 − 189 を工夫して計算：365 − 200 + 11 = 176。',
@@ -120,7 +120,7 @@ export const cabQuestions = [
     options: ['850', '900', '925', '950', '975'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 950 です。',
+      summary: '正解は (D) 950',
       steps: [
         '25 = 100 ÷ 4 を利用する。',
         '38 ÷ 4 = 9.5 → 9.5 × 100 = 950。',
@@ -142,7 +142,7 @@ export const cabQuestions = [
     options: ['48', '51', '52', '54', '56'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 52 です。',
+      summary: '正解は (C) 52',
       steps: [
         '28 × 50 = 1,400 を基準に置く。',
         '残りは 1,456 − 1,400 = 56。',
@@ -165,7 +165,7 @@ export const cabQuestions = [
     options: ['156', '162', '168', '172', '178'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 168 です。',
+      summary: '正解は (C) 168',
       steps: [
         '35% ＝ 30% ＋ 5% に分解する。',
         '10% ＝ 48 なので、30% ＝ 48 × 3 = 144、5% ＝ 24。',
@@ -188,7 +188,7 @@ export const cabQuestions = [
     options: ['87', '92', '97', '102', '108'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 97 です。',
+      summary: '正解は (C) 97',
       steps: [
         '19.8 × (5 − 0.1) = 99 − 1.98 = 97.02。',
         'よって最も近い整数は 97。',
@@ -223,7 +223,7 @@ export const cabQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '法則①（矢印の向き）：上(0°) → 右(90°) → 下(180°) → 左(270°) と毎回時計回りに90°回転している。よって5番目は上(0°)。',
         '法則②（円の色）：白 → 黒 → 白 → 黒 と交互に反転している。よって5番目は白。',
@@ -257,7 +257,7 @@ export const cabQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '法則①（中央の形）：○ → □ → △ → ○ の3周期で循環。5番目は □。',
         '法則②（角の青い点）：左上 → 右上 → 右下 → 左下 と時計回りに1角ずつ移動。5番目は左上。',
@@ -292,7 +292,7 @@ export const cabQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '丸のついた棒の先端位置：12時(0°) → 1時半(45°) → 3時(90°) → 4時半(135°) と時計回りに45°ずつ回転。',
         'したがって5番目は6時(180°：先端の丸が下向き)。(D)は先端が上向きなので注意！',
@@ -326,7 +326,7 @@ export const cabQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '●（黒丸）の動き：左上 → 右上 → 右下 → 左下（時計回りに1マスずつ移動）。よって5番目は「左上」。',
         '△（白三角）の動き：右上 → 左下 → 左上 → 右上（右上→左下→左上→右上…の3マス循環、あるいは対角移動＋上移動）。',
@@ -361,7 +361,7 @@ export const cabQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '針の角度（12時＝0°、時計回り）を数値で書き出す：0° → 45° → 135° → 270°。',
         '回転角の差を調べる：+45° → +90° → +135° と、毎回45°ずつ増えている！',
@@ -401,7 +401,7 @@ export const cabQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '元の図形：[●, □, ▲]',
         '命令①（逆順）：[▲, □, ●]',
@@ -438,7 +438,7 @@ export const cabQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '元の図形：[■, △, ●]',
         '命令A（右シフト）：[●, ■, △]',
@@ -476,7 +476,7 @@ export const cabQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '元の配置：左上●、右上□、左下▲、右下（空）。',
         '命令R（時計回り90°回転）：左上▲、右上●、左下（空）、右下□。',
@@ -513,7 +513,7 @@ export const cabQuestions = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) です。',
+      summary: '正解は (D)',
       steps: [
         '元の配置：左上▲、右上（空）、左下○、右下◆。',
         '① H（左右反転）：左上（空）、右上▲、左下◆、右下○。',
@@ -552,7 +552,7 @@ export const cabQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '元の図形：[大○, 大▲, 大■]',
         '① 左シフト：[大▲, 大■, 大○]',
@@ -600,7 +600,7 @@ export const cabQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '例1より「★」＝すべての図形の白黒を反転する。',
         '例2より「▲」＝左右の並びを逆順にする。',
@@ -650,7 +650,7 @@ export const cabQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '例1より「◆」＝右へ1つ循環シフト。',
         '例2で先に ◆ を適用すると [●, ■, △] になる。結果 [●, □, △] と比べると中央だけ白黒が変わっているため「●」＝中央のみ白黒反転。',
@@ -700,7 +700,7 @@ export const cabQuestions = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) です。',
+      summary: '正解は (D)',
       steps: [
         '例1「☆」＝時計回りに90°回転。例2「▼」＝左右鏡映反転。例3「◎」＝白黒反転。',
         '元の図形：左上▲、右上○、左下■、右下（空）。',
@@ -751,7 +751,7 @@ export const cabQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '例1より α ＝ 左と中央を入れ替える。',
         '例2で [■, ○, △] に α を適用すると [○, ■, △]。出力 [●, ■, ▲] と比較すると両端の白黒が反転 → β ＝ 両端の白黒反転。',
@@ -801,7 +801,7 @@ export const cabQuestions = [
     options: ['◇ のみ', '◇ ▽', '◇ ■', '▽ ■', '◇ ▽ ■'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) ◇ ■ です。',
+      summary: '正解は (C) ◇ ■',
       steps: [
         '例1より「◇」＝左右の並びを逆順にする。',
         '例2より「▽」＝すべての白黒を反転する。',

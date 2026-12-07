@@ -51,7 +51,7 @@ export const tgwebQuestionsExtra = [
     ],
     answer: 4,
     explanation: {
-      summary: '正解は (E) です。',
+      summary: '正解は (E)',
       steps: [
         '対面ペアを確認：×↔横帯、○↔＋、●↔黒三角。',
         '対面同士が同時に見えている (A)(B)(C) を即消去する。',
@@ -100,7 +100,7 @@ export const tgwebQuestionsExtra = [
     options: ['11個', '12個', '13個', '14個', '15個'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 13個 です。',
+      summary: '正解は (C) 13個',
       steps: [
         '上面図のマスがある位置だけ高さを置ける。正面図の各列の上限は左から [2, 3, 1]、右側面図の各行の上限は [2, 3, 2]。',
         '各マスの最大高さは「列上限と行上限の小さい方」で決まる：',
@@ -126,7 +126,7 @@ export const tgwebQuestionsExtra = [
     options: ['1', '2', '3', '4', '5'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 3 です。',
+      summary: '正解は (C) 3',
       steps: [
         '初期状態：上=1, 下=6, 北=5, 南=2, 東=3, 西=4。',
         '① 東へ転がす（西が上へ）：上=4, 下=3, 東=1, 西=6（北=5, 南=2）。',
@@ -151,7 +151,7 @@ export const tgwebQuestionsExtra = [
     options: ['2回転', '3回転', '3.5回転', '4回転', '5回転'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 4回転 です。',
+      summary: '正解は (D) 4回転',
       steps: [
         '小円の中心が描く軌跡は、大円の中心から半径 3 + 1 = 4cm の円周（長さ 8π cm）。',
         '小円1回転で中心が進む距離は小円の円周 2π × 1 = 2π cm。',
@@ -174,7 +174,7 @@ export const tgwebQuestionsExtra = [
     options: ['6個', '8個', '10個', '12個', '16個'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 12個 です。',
+      summary: '正解は (D) 12個',
       steps: [
         '3面塗り＝頂点の位置（8個）、2面塗り＝辺の中央の位置（12辺×1個＝12個）、1面塗り＝面の中央（6個）、0面塗り＝中心（1個）。',
         '検算：8 + 12 + 6 + 1 = 27個。よってちょうど2面塗りは 12個。',
@@ -198,7 +198,7 @@ export const tgwebQuestionsExtra = [
     options: ['G', 'H', 'I', 'K', 'L'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) H です。',
+      summary: '正解は (B) H',
       steps: [
         'A=1, C=3, F=6, J=10（アルファベット順の番号 n）と出力を比べると、すべて「2n − 1」になっている。',
         '2n − 1 = 15 → 2n = 16 → n = 8。8番目のアルファベットは H。',
@@ -220,7 +220,7 @@ export const tgwebQuestionsExtra = [
     options: ['31', '32', '33', '34', '36'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 33 です。',
+      summary: '正解は (C) 33',
       steps: [
         '隣との差（階差）をとる：+1, +2, +3, +5, +8。',
         '差がフィボナッチ数列（前2つの和：1+2=3, 2+3=5, 3+5=8）になっている。',
@@ -243,7 +243,7 @@ export const tgwebQuestionsExtra = [
     options: ['19', '21', '23', '25', '26'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 23 です。',
+      summary: '正解は (C) 23',
       steps: [
         '3種類の記号なので3進数（左から桁の重み 9, 3, 1、○=0, △=1, ●=2）を検証する：',
         '・○△○ = 0 + 3 + 0 = 3（一致）',
@@ -268,7 +268,7 @@ export const tgwebQuestionsExtra = [
     options: ['26', '28', '30', '48', '52'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 28 です。',
+      summary: '正解は (B) 28',
       steps: [
         '数値が上下に振動しているため1つ飛ばしの2重数列に分ける。',
         '・奇数番目：3, 6, 12, 24（×2ずつ増加）',
@@ -294,7 +294,7 @@ export const tgwebQuestionsExtra = [
     options: ['A', 'B', 'C', 'D', 'E'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) C です。',
+      summary: '正解は (C) C',
       steps: [
         '各人物を犯人と仮定して「本当の数：嘘の数」を数える：',
         '・Aの場合：Cのみ真（真1・偽4）→ 不可',
@@ -320,7 +320,7 @@ export const tgwebQuestionsExtra = [
     options: ['書店', 'カフェ', '花屋', '薬局', '特定できない'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 書店 です。',
+      summary: '正解は (A) 書店',
       steps: [
         '④より薬局は2〜4階、①よりカフェは薬局より上なので薬局は2階か3階。',
         '・薬局＝3階とするとカフェ＝4階だが、③より書店も3階になり矛盾。',
@@ -350,7 +350,7 @@ export const tgwebQuestionsExtra = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) AならばDではない です。',
+      summary: '正解は (C) AならばDではない',
       steps: [
         '②の対偶をとると「B ⇒ C」。',
         '③の対偶をとると「C ⇒ ¬D」。',
@@ -380,7 +380,7 @@ export const tgwebQuestionsExtra = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 火：広報 ／ 木：営業 です。',
+      summary: '正解は (A) 火：広報 ／ 木：営業',
       steps: [
         '②より水＝開発。残る連続2日枠は「月・火」か「木・金」。',
         '④の「営業→総務」を「月・火」に置くと、①（企画は営業より前）を満たせなくなるため、木＝営業・金＝総務が確定。',
@@ -403,7 +403,7 @@ export const tgwebQuestionsExtra = [
     options: ['1回', '2回', '3回', '4回', '5回'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 2回 です。',
+      summary: '正解は (B) 2回',
       steps: [
         '1回目：9枚を「3枚・3枚・3枚」の3組に分け、2組を天秤にのせる。傾けば軽い方の3枚、釣り合えば残りの3枚に偽物がある。',
         '2回目：絞られた3枚のうち2枚を1枚ずつのせる。傾けば軽い方、釣り合えば残りの1枚が偽物と確定。',
@@ -425,7 +425,7 @@ export const tgwebQuestionsExtra = [
     options: ['A 2 − 0 C', 'A 2 − 1 C', 'A 1 − 0 C', 'A 3 − 0 C', 'A 1 − 1 C'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) A 2 − 0 C です。',
+      summary: '正解は (A) A 2 − 0 C',
       steps: [
         'Aは全2試合で4得点・2失点。そのうちB戦が2得点・2失点なので、残るC戦は「Aが 4−2=2得点、失点 2−2=0失点」。',
         '検算：B対CはBが 3−2=1得点・3−2=1失点（1対1）。するとCの合計は 0+1=1得点・2+1=3失点となり完全に一致。',
@@ -448,7 +448,7 @@ export const tgwebQuestionsExtra = [
     options: ['4,200円', '4,320円', '4,500円', '4,600円', '4,800円'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 4,500円 です。',
+      summary: '正解は (C) 4,500円',
       steps: [
         '定価の80%（0.8倍）が3,600円なので、定価 ＝ 3,600 ÷ 0.8 = 4,500円。',
       ],
@@ -468,7 +468,7 @@ export const tgwebQuestionsExtra = [
     options: ['9.6km', '10.2km', '10.8km', '11.4km', '12.0km'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 10.8km です。',
+      summary: '正解は (C) 10.8km',
       steps: [
         '12分 ＝ 12/60時間 ＝ 1/5時間 ＝ 0.2時間。',
         '距離 ＝ 54 × 0.2 = 10.8km。',
@@ -489,7 +489,7 @@ export const tgwebQuestionsExtra = [
     options: ['120万円', '140万円', '150万円', '160万円', '180万円'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 140万円 です。',
+      summary: '正解は (B) 140万円',
       steps: [
         '比の合計 ＝ 3 + 4 + 5 = 12。比1あたり ＝ 840 ÷ 12 = 70万円。',
         '最大(5)と最小(3)の比の差は 2 なので、差額 ＝ 70 × 2 = 140万円。',
@@ -513,7 +513,7 @@ export const tgwebQuestionsExtra = [
     options: ['説明可能AI', '大量データ圧縮', '完全自動化', 'コスト最小化', '高速並列計算'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 説明可能AI です。',
+      summary: '正解は (A) 説明可能AI',
       steps: [
         '直前に「根拠を示せない判断は…耐えられない」「判断理由を可視化する」とあるため、「説明可能AI（XAI）」が文脈に完全一致。',
       ],
@@ -540,7 +540,7 @@ export const tgwebQuestionsExtra = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '第2段落で「商品推薦」と「融資・治療方針」を区別したうえで、後者では精度だけでなく理由の可視化と人間の最終確認を組み合わせる運用設計が重視される、と結論づけている。',
       ],
@@ -567,7 +567,7 @@ export const tgwebQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '第1段落で効率化の利点と平時の見方を述べ、第2段落で危機時の脆さと「冗長性の戦略的投資としての再評価」を主張しており、(B) が核心を過不足なく要約している。',
       ],
@@ -588,7 +588,7 @@ export const tgwebQuestionsExtra = [
     options: ['ア', 'イ', 'ウ', 'エ', 'オ'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) イ（全体の順序は ウ → ア → オ → イ → エ） です。',
+      summary: '正解は (B) イ（全体の順序は ウ → ア → オ → イ → エ）',
       steps: [
         'ウ：時代背景と通説の提示（19世紀半ばの感染症観）。',
         'ア：「そのため」でウの通説ゆえに新発想が受け入れられなかった事情を補足。',
@@ -613,7 +613,7 @@ export const tgwebQuestionsExtra = [
     options: ['実在', '潜在', '遍在', '内在', '混在'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 潜在 です。',
+      summary: '正解は (B) 潜在',
       steps: [
         '顕在（はっきりと表面・現実に現れていること）⇔ 潜在（表面に現れず奥に潜んでいること）。',
         '遍在（広く行き渡って存在する）、内在（内部に存在する）。',

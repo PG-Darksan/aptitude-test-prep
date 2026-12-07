@@ -257,7 +257,7 @@ export const tgwebQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '○を左前面、●を上面に固定して組み立てる。',
         '展開図で矢印の面は●の右辺につながっているため、奥へ90°折ると右前面に収まる（よって左右が逆の (E) は不可）。',
@@ -283,7 +283,7 @@ export const tgwebQuestions = [
     options: ['とけい', 'こころ', 'さかな', 'ほたる', 'めがね'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) とけい です。',
+      summary: '正解は (A) とけい',
       steps: [
         '五十音表の「行（あ=1, か=2, さ=3, た=4, な=5, は=6, ま=7, や=8, ら=9, わ=10）」と「段（あ=1, い=2, う=3, え=4, お=5）」を当てはめてみる。',
         '「う(1行3段)→31」「み(7行2段)→27」「ら(9行1段)→19」より、【十の位＝段、一の位＝行】と判明する。',
@@ -309,7 +309,7 @@ export const tgwebQuestions = [
     options: ['42', '48', '52', '54', '58'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 54 です。',
+      summary: '正解は (D) 54',
       steps: [
         '左の数を2乗した値と結果を比較する：',
         '・3² = 9 → 9 + 2 = 11',
@@ -335,7 +335,7 @@ export const tgwebQuestions = [
     options: ['11', '12', '13', '14', '15'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 13 です。',
+      summary: '正解は (C) 13',
       steps: [
         '2つの記号（●と○）だけで数値を作っているため2進数を検証する。',
         '左から桁の重みを「8, 4, 2, 1」とすると：',
@@ -361,7 +361,7 @@ export const tgwebQuestions = [
     options: ['44', '45', '47', '48', '50'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 47 です。',
+      summary: '正解は (C) 47',
       steps: [
         '隣り合う項の差（階差）をとる：',
         '・5 − 2 = +3',
@@ -387,7 +387,7 @@ export const tgwebQuestions = [
     options: ['T V O', 'O V T', 'N U S', 'M T R', 'O T V'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) O V T です。',
+      summary: '正解は (B) O V T',
       steps: [
         '3例とも真ん中の「A」が「B」（+1文字）に変わっている点に注目する。',
         '両端の文字を見ると、BAD の右端 D(+1)=E が左端へ、左端 B(+1)=C が右端へ移っている。',
@@ -414,7 +414,7 @@ export const tgwebQuestions = [
     options: ['A', 'B', 'C', 'D', 'この情報だけでは特定できない'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) C です。',
+      summary: '正解は (C) C',
       steps: [
         'C「犯人はDだ」とD「Cは嘘だ（＝犯人はDではない）」は互いに矛盾するため、CとDのうち必ずちょうど1人が嘘つき（＝犯人）である。',
         'したがってAとBは必ず本当のことを言っている。',
@@ -438,7 +438,7 @@ export const tgwebQuestions = [
     options: ['B', 'C', 'D', 'E', 'F'],
     answer: 4,
     explanation: {
-      summary: '正解は (E) F です。',
+      summary: '正解は (E) F',
       steps: [
         '円卓に6席（番号0〜5、テーブル中央を向いて右隣へ進む順に配置）を描く。',
         'Aを席0とおくと、①よりBは右隣の席1。',
@@ -470,7 +470,7 @@ export const tgwebQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) C：3勝1敗 ／ B対DはDの勝ち です。',
+      summary: '正解は (A) C：3勝1敗 ／ B対DはDの勝ち',
       steps: [
         'Aは3勝1敗でBにのみ敗れた → AはC・D・Eに勝ち、BはAに勝った。',
         'Eは0勝4敗 → A・B・C・Dは全員Eに勝った。',
@@ -501,7 +501,7 @@ export const tgwebQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 佐藤：西 ／ 鈴木：徒歩 です。',
+      summary: '正解は (A) 佐藤：西 ／ 鈴木：徒歩',
       steps: [
         '①④より、佐藤＝電車、高橋＝車。残る移動手段「自転車・徒歩」は鈴木と田中に割り当てられる。',
         '②（東＝自転車）と③（鈴木＝南）より、鈴木は東ではないため自転車ではない → 鈴木＝徒歩、田中＝自転車（かつ田中＝東）。',
@@ -524,7 +524,7 @@ export const tgwebQuestions = [
     options: ['14通り', '17通り', '18通り', '21通り', '23通り'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 17通り です。',
+      summary: '正解は (B) 17通り',
       steps: [
         '通行止めがない場合の全最短経路：東4回・北3回の計7回の並べ替え ＝ ₇C₃ = 35通り。',
         '交差点Pを通る経路数を求める：',
@@ -550,7 +550,7 @@ export const tgwebQuestions = [
     options: ['16通り', '20通り', '24通り', '30通り', '36通り'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 24通り です。',
+      summary: '正解は (C) 24通り',
       steps: [
         'まず隣り合うAとBを1つの塊 [AB] とみなし、{[AB], C, D, E} の4要素を並べる。',
         'Cは両端に来られないので、4つの枠のうち中央の2箇所のいずれかに置く（2通り）。',
@@ -577,7 +577,7 @@ export const tgwebQuestions = [
     options: ['6個', '7個', '8個', '9個', '10個'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8個 です。',
+      summary: '正解は (C) 8個',
       steps: [
         '15個すべて80円のみかんだとすると 80 × 15 = 1,200円。',
         '実際の代金との差は 1,680 − 1,200 = 480円。',
@@ -600,7 +600,7 @@ export const tgwebQuestions = [
     options: ['72', '80', '88', '96', '104'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 96 です。',
+      summary: '正解は (D) 96',
       steps: [
         '共通項Bの比（4と6）を最小公倍数12に揃える：',
         '・A：B ＝ 9：12',
@@ -625,7 +625,7 @@ export const tgwebQuestions = [
     options: ['340万円', '342万円', '345万円', '348万円', '350万円'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 342万円 です。',
+      summary: '正解は (B) 342万円',
       steps: [
         '2025年：400 × 0.90 = 360万円。',
         '2026年：360 × 0.95 = 342万円。',
@@ -662,7 +662,7 @@ export const tgwebQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) ア：手段 ／ イ：顧客満足や提供価値 です。',
+      summary: '正解は (A) ア：手段 ／ イ：顧客満足や提供価値',
       steps: [
         '（ア）直前に「目的を達成するための」とあり、直後に「自己目的化してしまう」と対比されているため、「手段」が入るのが論理的必然。',
         '（イ）複雑な相談の丁寧な解決が疎かになる具体例を受けているため、組織本来の「顧客満足や提供価値」が損なわれる、とつなぐのが最も自然。',
@@ -697,7 +697,7 @@ export const tgwebQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '筆者は専門人材の育成は「不可欠」と認めつつ（(A)を否定）、全社員に全分野の深い専門性を求めるのは「現実的ではない」（(B)を否定）と述べる。',
         'そのうえで、「自身の専門の軸足を保ちつつ…橋渡しできる『翻訳者』としての機能」と「境界領域からのイノベーション」を核心として主張しており、(C) が最も正確。',
@@ -719,7 +719,7 @@ export const tgwebQuestions = [
     options: ['ア', 'イ', 'ウ', 'エ', 'オ'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) ア（全体の順序は ウ → イ → ア → オ → エ） です。',
+      summary: '正解は (A) ア（全体の順序は ウ → イ → ア → オ → エ）',
       steps: [
         'ウ：通念の提示（「選択肢が多いほど満足度が高まると考えられがち」）。',
         'イ：逆接による問題提起（「しかし、この直感的な前提に疑問を投げかけている」）。',
@@ -745,7 +745,7 @@ export const tgwebQuestions = [
     options: ['演繹（えんえき）', '類推（るいすい）', '還元（かんげん）', '収斂（しゅうれん）', '抽象（ちゅうしょう）'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 演繹（えんえき） です。',
+      summary: '正解は (A) 演繹（えんえき）',
       steps: [
         '「帰納」は多数の個別事例から一般的な法則を導き出す推論法。',
         'その対義語「演繹」は、一般的な原理・前提から論理規則に従って個別の結論を導き出す推論法。',

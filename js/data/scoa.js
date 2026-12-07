@@ -26,7 +26,7 @@ export const scoaQuestions = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) です。',
+      summary: '正解は (B)',
       steps: [
         '「他山の石、以て玉を攻（みが）くべし」に由来し、よその山から出た粗悪な石でも自分の玉を磨く砥石になるように、「他人のつまらない言行や失敗も自分の成長の糧にできる」という意味。',
       ],
@@ -46,7 +46,7 @@ export const scoaQuestions = [
     options: ['拡張', '収縮', '停滞', '分散', '衰退'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 収縮 です。',
+      summary: '正解は (B) 収縮',
       steps: [
         '膨張（ふくらみ広がること）⇔ 収縮（ちぢみ狭まること）。',
         '拡張⇔縮小、分散⇔集中、衰退⇔繁栄。',
@@ -68,7 +68,7 @@ export const scoaQuestions = [
     options: ['懸賞', '顕彰', '検証', '健勝', '憲章'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 検証 です。',
+      summary: '正解は (C) 検証',
       steps: [
         '検証＝事実や妥当性を調べて確かめること。',
         '懸賞（賞品をかける）、顕彰（功績を広くたたえる）、健勝（健康で元気）、憲章（基本原則を定めた文書）。',
@@ -96,7 +96,7 @@ export const scoaQuestions = [
     ],
     answer: 0,
     explanation: {
-      summary: '正解は (A) です。',
+      summary: '正解は (A)',
       steps: [
         '相手の行為「送る」→「ご送付いただく」、自分の行為「見る・読む」→謙譲語「拝見する（いたしました）」。',
         '(B)「お〜になられる」は二重敬語。(C)「ご覧する」は誤用。(D) 拝読は自分の謙譲語なので「〜されました」は不可。(E)「伺う」は聞く・訪問するの謙譲語。',
@@ -120,7 +120,7 @@ export const scoaQuestions = [
     options: ['7', '8', '9', '10', '11'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 9 です。',
+      summary: '正解は (C) 9',
       steps: [
         '第2式を2倍する：4x − 2y = 12。',
         '第1式と足し合わせる：7x = 35 → x = 5。',
@@ -143,7 +143,7 @@ export const scoaQuestions = [
     options: ['6π cm²', '9π cm²', '12π cm²', '18π cm²', '24π cm²'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 12π cm² です。',
+      summary: '正解は (C) 12π cm²',
       steps: [
         '円全体の面積 ＝ π × 6² = 36π cm²。',
         '中心角120°は全周360°の 1/3。',
@@ -166,7 +166,7 @@ export const scoaQuestions = [
     options: ['155', '165', '175', '185', '195'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 175 です。',
+      summary: '正解は (C) 175',
       steps: [
         '第10項を求める：4 + (10 − 1) × 3 = 4 + 27 = 31。',
         '等差数列の和の公式 ＝ (初項 + 末項) × 項数 ÷ 2 ＝ (4 + 31) × 10 ÷ 2 = 35 × 5 = 175。',
@@ -187,7 +187,7 @@ export const scoaQuestions = [
     options: ['1/9', '5/36', '1/6', '7/36', '2/9'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 5/36 です。',
+      summary: '正解は (B) 5/36',
       steps: [
         '2つのサイコロの出方は全 6 × 6 = 36通り。',
         '和が8になる組合せは (2,6), (3,5), (4,4), (5,3), (6,2) の5通り。',
@@ -218,7 +218,7 @@ export const scoaQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) です。',
+      summary: '正解は (C)',
       steps: [
         '元の命題「P（雨） ⇒ Q（中止）」と必ず真偽が一致するのは対偶「not Q（中止でない） ⇒ not P（雨でない）」。',
         '(A)は裏、(B)は逆であり、元の命題からは必ずしも真とは言えない。',
@@ -240,7 +240,7 @@ export const scoaQuestions = [
     options: ['A', 'B', 'C', 'D', 'E'],
     answer: 4,
     explanation: {
-      summary: '正解は (E) E です。',
+      summary: '正解は (E) E',
       steps: [
         '条件を不等号でつなぐ：',
         'C > E（第3条件）、E > A（第2条件）、A > B（第1条件）、B > D（第4条件）。',
@@ -262,7 +262,7 @@ export const scoaQuestions = [
     options: ['水曜日', '木曜日', '金曜日', '土曜日', '日曜日'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 金曜日 です。',
+      summary: '正解は (C) 金曜日',
       steps: [
         '4月は30日まであるため、4月1日から5月1日まではちょうど30日後。',
         '30 ÷ 7 = 4余り2。',
@@ -291,7 +291,7 @@ export const scoaQuestions = [
     ],
     answer: 4,
     explanation: {
-      summary: '正解は (E) n は 8 の倍数である です。',
+      summary: '正解は (E) n は 8 の倍数である',
       steps: [
         '12の約数は 1, 2, 3, 4, 6, 12 なので、12の倍数は必ず 2(偶数)・3・4・6 の倍数になる。',
         'しかし n = 12 のとき 12 は 8 で割り切れないため、(E) は必ずしも成り立たない。',
@@ -315,7 +315,7 @@ export const scoaQuestions = [
     options: ['内閣', '衆議院', '参議院', '最高裁判所', '会計検査院'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) 内閣 です。',
+      summary: '正解は (A) 内閣',
       steps: [
         '日本国憲法第73条・第86条により、予算を作成して国会に提出するのは「内閣」の職務。',
         '提出された予算を審議し議決するのが「国会」（衆議院に先議権・優越あり）、決算を検査するのが「会計検査院」。',
@@ -343,7 +343,7 @@ export const scoaQuestions = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 政策金利の引き上げ です。',
+      summary: '正解は (C) 政策金利の引き上げ',
       steps: [
         '金融引き締め政策（市場の通貨流通量を減らす）は、政策金利の引き上げ・売りオペレーション・預金準備率の引き上げ。',
         '(A)(B)(D)は金融緩和政策。(E)は政府が行う財政政策（金融政策ではない）。',
@@ -365,7 +365,7 @@ export const scoaQuestions = [
     options: ['融解', '凝固', '蒸発', '凝縮', '昇華'],
     answer: 4,
     explanation: {
-      summary: '正解は (E) 昇華 です。',
+      summary: '正解は (E) 昇華',
       steps: [
         '昇華＝固体から直接気体になる変化（および気体から直接固体になる変化：近年は後者を凝華と呼ぶこともある）。',
         '融解（固体→液体）、凝固（液体→固体）、蒸発（液体→気体）、凝縮（気体→液体）。',
@@ -386,7 +386,7 @@ export const scoaQuestions = [
     options: ['ジュネーブ', 'ニューヨーク', 'ウィーン', 'ハーグ', 'パリ'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) ニューヨーク です。',
+      summary: '正解は (B) ニューヨーク',
       steps: [
         '国際連合本部＝ニューヨーク（米国）。',
         '参考：ジュネーブ（WHO・WTO・UNHCR等）、ウィーン（IAEA等）、ハーグ（国際司法裁判所 ICJ）、パリ（UNESCO・OECD）。',
@@ -410,7 +410,7 @@ export const scoaQuestions = [
     options: ['is', 'will be', 'was', 'would be', 'has been'],
     answer: 0,
     explanation: {
-      summary: '正解は (A) is です。',
+      summary: '正解は (A) is',
       steps: [
         'as soon as（〜するとすぐに）が導く「時を表す副詞節」の中では、未来のことであっても現在形を用いる。',
         'よって will be ではなく is が正解。',
@@ -432,7 +432,7 @@ export const scoaQuestions = [
     options: ['work', 'worked', 'working', 'to work', 'works'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) working です。',
+      summary: '正解は (C) working',
       steps: [
         'look forward to 〜 の to は不定詞ではなく「前置詞」なので、後ろには名詞または動名詞（-ing）を置く。',
       ],
@@ -453,7 +453,7 @@ export const scoaQuestions = [
     options: ['rapid', 'rapidly', 'rapidity', 'more rapid', 'most rapid'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) rapidly です。',
+      summary: '正解は (B) rapidly',
       steps: [
         '直前の動詞 increased（増加した）を修飾する位置なので、副詞の rapidly（急速に）を選ぶ。',
       ],
@@ -474,7 +474,7 @@ export const scoaQuestions = [
     options: ['who', 'which', 'whose', 'where', 'that'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) whose です。',
+      summary: '正解は (C) whose',
       steps: [
         '先行詞 a coastal town に対して後ろが「その町の経済（its economy）は主に漁業と観光に依存している」と所有関係になっている。',
         '無生物の先行詞でも所有格の関係代名詞には whose を用いる。',

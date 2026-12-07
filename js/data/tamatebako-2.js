@@ -70,7 +70,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['6', '7', '8', '9', '10'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8 です。',
+      summary: '正解は (C) 8',
       steps: [
         '1.8を移項：□ × 0.45 = 5.4 − 1.8 = 3.6',
         '□ = 3.6 ÷ 0.45 = 8',
@@ -91,7 +91,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['3', '3.5', '4', '4.5', '5'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 4 です。',
+      summary: '正解は (C) 4',
       steps: [
         '1/6 を右辺へ移項：(2/3) × □ = 5/2 + 1/6 = 15/6 + 1/6 = 16/6 = 8/3',
         '両辺に 3/2 を掛ける：□ = (8/3) × (3/2) = 4',
@@ -112,7 +112,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['12', '13', '14', '15', '18'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 14 です。',
+      summary: '正解は (C) 14',
       steps: [
         '□ ＋ 4 ＝ 135 ÷ 7.5 ＝ 18',
         '□ ＝ 18 − 4 ＝ 14',
@@ -133,7 +133,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['7.2', '7.6', '8.0', '8.4', '8.8'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 8.0 です。',
+      summary: '正解は (C) 8.0',
       steps: [
         '両辺に1.6を掛ける：□ − 2.4 = 3.5 × 1.6 = 5.6',
         '□ ＝ 5.6 + 2.4 ＝ 8.0',
@@ -163,7 +163,7 @@ export const tamatebakoQuestionsExtra = [
     ],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 九州北（2,000件/人） です。',
+      summary: '正解は (D) 九州北（2,000件/人）',
       steps: [
         '関東第1：120,000 ÷ 80 = 1,500件/人',
         '関西中央：90,000 ÷ 50 = 1,800件/人',
@@ -193,7 +193,7 @@ export const tamatebakoQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 関西中央（2.0件/万件） です。',
+      summary: '正解は (B) 関西中央（2.0件/万件）',
       steps: [
         '千件を万件へ変換（10で割る）して割る：',
         '・関東第1：36 ÷ 12 = 3.0件/万件',
@@ -225,7 +225,7 @@ export const tamatebakoQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 変わらない（増減0%） です。',
+      summary: '正解は (B) 変わらない（増減0%）',
       steps: [
         '人員の増加率：92 ÷ 80 = 1.15（+15%）。',
         '処理件数も +15%（120×1.15 = 138千件）なので、138 ÷ 92 = 1.50千件/人で前月（120÷80=1.50）と完全に同じ。',
@@ -253,7 +253,7 @@ export const tamatebakoQuestionsExtra = [
     ],
     answer: 1,
     explanation: {
-      summary: '正解は (B) モジュールB（8.0億円） です。',
+      summary: '正解は (B) モジュールB（8.0億円）',
       steps: [
         'センサーA：40万 × 1,500円 = 6.0億円',
         'モジュールB：25万 × 3,200円 = 8.0億円（最大）',
@@ -283,7 +283,7 @@ export const tamatebakoQuestionsExtra = [
     ],
     answer: 2,
     explanation: {
-      summary: '正解は (C) コントローラC（4.8億円） です。',
+      summary: '正解は (C) コントローラC（4.8億円）',
       steps: [
         'センサーA：6.0 × 0.60 = 3.6億円',
         'モジュールB：8.0 × 0.45 = 3.6億円',
@@ -307,7 +307,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['50.0%', '52.0%', '53.8%', '54.0%', '56.0%'],
     answer: 3,
     explanation: {
-      summary: '正解は (D) 54.0% です。',
+      summary: '正解は (D) 54.0%',
       steps: [
         '全社総売上高 ＝ 6.0 + 8.0 + 6.0 + 5.0 = 25.0億円。',
         '輸出売上合計 ＝ 3.6 + 3.6 + 4.8 + 1.5 = 13.5億円。',
@@ -330,7 +330,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['2,400円', '2,500円', '2,650円', '2,800円', '2,950円'],
     answer: 1,
     explanation: {
-      summary: '正解は (B) 2,500円 です。',
+      summary: '正解は (B) 2,500円',
       steps: [
         '総売上高 ＝ 25.0億円（＝250,000万円）、総生産台数 ＝ 40+25+15+20 = 100万台。',
         '加重平均単価 ＝ 250,000万円 ÷ 100万台 = 2,500円。',
@@ -364,7 +364,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['480', '500', '520', '540', '560'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 520 です。',
+      summary: '正解は (C) 520',
       steps: [
         '粗利益の縦合計から部門Yの粗利益を求める：610 − 180 − 150 = 280。',
         '部門Yの売上原価 ＝ 売上高800 − 粗利益280 = 520。',
@@ -391,7 +391,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['460', '472', '480', '488', '500'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 480 です。',
+      summary: '正解は (C) 480',
       steps: [
         '2年間の倍率 ＝ 576 ÷ 400 = 1.44。',
         '1年あたりの倍率 r は r² = 1.44 より r = 1.2（+20%）。',
@@ -424,7 +424,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['180', '195', '210', '225', '240'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 210 です。',
+      summary: '正解は (C) 210',
       steps: [
         '30代（120人＝20.0%）から全体人数を求める：120 ÷ 0.20 = 600人。',
         '40代の構成比 ＝ 100 − (30 + 20 + 15) = 35.0%。',
@@ -456,7 +456,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['5.6', '5.8', '6.0', '6.2', '6.5'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 6.0 です。',
+      summary: '正解は (C) 6.0',
       steps: [
         '各年度とも「契約社数 × 1社あたり月額 ＝ 月間売上」が成立。',
         '2024年度：720 ÷ 120 = 6.0万円。',
@@ -487,7 +487,7 @@ export const tamatebakoQuestionsExtra = [
     options: ['580', '590', '594', '600', '604'],
     answer: 2,
     explanation: {
-      summary: '正解は (C) 594 です。',
+      summary: '正解は (C) 594',
       steps: [
         '2024年（550億円）の +8.0%：550 × 1.08 = 594億円。',
       ],
@@ -510,7 +510,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_IMAGES,
     answer: 1,
     explanation: {
-      summary: '正解は B（趣旨と異なる） です。',
+      summary: '正解は B（趣旨と異なる）',
       steps: [
         '第2段落に「それ自体が乗客数を増やすわけではない」と明記されており、設問文は本文の趣旨と真っ向から異なる。',
       ],
@@ -531,7 +531,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_IMAGES,
     answer: 0,
     explanation: {
-      summary: '正解は A（趣旨に合致する） です。',
+      summary: '正解は A（趣旨に合致する）',
       steps: [
         '第1段落の「最大の狙いは、固定資産税や大規模修繕といった巨額の設備維持費を運行会社から切り離し…健全な収支構造へ転換することにある」と合致。',
       ],
@@ -552,7 +552,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_IMAGES,
     answer: 2,
     explanation: {
-      summary: '正解は C（本文に述べられていない） です。',
+      summary: '正解は C（本文に述べられていない）',
       steps: [
         '本文には欧州の事例や法制化の時期に関する記述が一切ないため C。',
       ],
@@ -573,7 +573,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_GAB,
     answer: 0,
     explanation: {
-      summary: '正解は A（正しい） です。',
+      summary: '正解は A（正しい）',
       steps: [
         '第2段落最終文「学び直しの機会と習得スキルを活かせる配置転換をセットで提供している企業ほど…結果として離職率が低下する傾向が報告されている」と一致。',
       ],
@@ -594,7 +594,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_GAB,
     answer: 2,
     explanation: {
-      summary: '正解は C（判断できない） です。',
+      summary: '正解は C（判断できない）',
       steps: [
         '本文は外部採用より「現場への定着が速い」と述べているが、費用面の比較（半分以下か否か）については全く触れていないため C。',
       ],
@@ -617,7 +617,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_EN,
     answer: 1,
     explanation: {
-      summary: '正解は B (FALSE) です。',
+      summary: '正解は B (FALSE)',
       steps: [
         '本文に "without replacing existing jet engines"（既存のジェットエンジンを交換せずに）と明記されており矛盾するため B。',
       ],
@@ -638,7 +638,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_EN,
     answer: 0,
     explanation: {
-      summary: '正解は A (TRUE) です。',
+      summary: '正解は A (TRUE)',
       steps: [
         '第2段落 "global SAF output currently accounts for less than two percent of total jet fuel consumption" と完全一致。',
       ],
@@ -659,7 +659,7 @@ export const tamatebakoQuestionsExtra = [
     options: ABC_EN,
     answer: 2,
     explanation: {
-      summary: '正解は C (CANNOT SAY) です。',
+      summary: '正解は C (CANNOT SAY)',
       steps: [
         '本文は廃食油と農業残渣をどちらも原料例として挙げているが、両者の排出量優劣は比較していないため C。',
       ],
